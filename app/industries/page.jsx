@@ -1,6 +1,7 @@
 import { industries } from '../../data/industries';
 import SectionHeading from '../../components/ui/SectionHeading';
 import { Layers, CheckCircle2 } from 'lucide-react';
+import Testimonials from '../../components/sections/Testimonials';
 
 export const metadata = {
   title: 'Industries Powered | TECHONE HEATERS',
@@ -43,7 +44,7 @@ export default function IndustriesPage() {
                 </p>
 
                 <div>
-                  {/* UPDATED: font-arimo and tracking-[0.15em] applied */}
+                  {/* font-arimo and tracking-[0.15em] applied */}
                   <h4 className="font-arimo text-xs md:text-sm font-bold text-gray-500 dark:text-gray-400 uppercase tracking-[0.15em] mb-4 transition-colors duration-300">Deployed Solutions:</h4>
                   <div className="flex flex-wrap gap-3">
                     {ind.featuredProducts.map((prod, pIdx) => (
@@ -59,6 +60,12 @@ export default function IndustriesPage() {
           ))}
         </div>
       </div>
+      
+      {/* UPDATED: Added limit={3} so only 3 reviews show, triggering the Read All button! */}
+      <div className="mt-24">
+        <Testimonials limit={3} />
+      </div>
+
     </main>
   );
 }

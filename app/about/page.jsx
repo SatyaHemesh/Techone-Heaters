@@ -45,7 +45,7 @@ export default function AboutPage() {
                 Company Leadership
               </p>
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-gray-900 dark:text-white uppercase tracking-tighter font-montserrat leading-none">
-                K. Ram<br/>
+                Kadali Ram<br/>
               </h1>
               <div className="h-1 w-16 bg-gradient-to-r from-cyan-600 to-transparent mt-6 mb-4"></div>
               <p className="text-cyan-700 dark:text-cyan-400 font-bold uppercase tracking-widest text-xs lg:text-sm">
@@ -71,7 +71,7 @@ export default function AboutPage() {
                     <CheckCircle2 className="w-4 h-4 text-orange-500 shrink-0" /> The Vision
                   </h4>
                   <p>
-                    K. Ram established TECHONE HEATERS with a singular vision: to engineer thermal processing solutions that outlast and outperform standard industry benchmarks. 
+                    Kadali Ram established TECHONE HEATERS with a singular vision: to engineer thermal processing solutions that outlast and outperform standard industry benchmarks. 
                   </p>
                 </div>
                 <div>

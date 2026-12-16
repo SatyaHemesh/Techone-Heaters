@@ -1,6 +1,7 @@
 import SectionHeading from '../../components/ui/SectionHeading';
 import ContactForm from '../../components/sections/ContactForm';
 import { MapPin, Phone, Mail } from 'lucide-react';
+import { siteConfig } from '../../lib/site'; // Added import
 
 export const metadata = {
   title: 'Contact Us | TECHONE HEATERS',
@@ -34,9 +35,10 @@ export default function ContactPage() {
                   <MapPin className="w-6 h-6 text-orange-600 dark:text-orange-500" />
                 </div>
                 <div>
-                  {/* UPDATED: font-arimo and tracking-[0.15em] applied */}
                   <h4 className="font-arimo text-sm text-gray-900 dark:text-white font-bold uppercase tracking-[0.15em] mb-1 transition-colors duration-300">Manufacturing Facility</h4>
-                  <p className="text-gray-600 dark:text-gray-400 transition-colors duration-300">#506/P, 7-920, Subash Nagar,<br/>Quthbullapur Mandal, Jeedimetla,<br/>Hyderabad, Telangana, India - 500 055</p>
+                  <p className="text-gray-600 dark:text-gray-400 transition-colors duration-300">
+                    {siteConfig.contact.address}
+                  </p>
                 </div>
               </div>
 
@@ -45,10 +47,9 @@ export default function ContactPage() {
                   <Phone className="w-6 h-6 text-cyan-600 dark:text-cyan-500" />
                 </div>
                 <div>
-                  {/* UPDATED: font-arimo and tracking-[0.15em] applied */}
                   <h4 className="font-arimo text-sm text-gray-900 dark:text-white font-bold uppercase tracking-[0.15em] mb-1 transition-colors duration-300">Direct Lines</h4>
-                  <a href="tel:+919177776501" className="block text-gray-600 dark:text-gray-400 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors duration-300">+91 91777 76501</a>
-                  <a href="tel:+919700541138" className="block text-gray-600 dark:text-gray-400 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors duration-300">+91 97005 41138</a>
+                  <a href={`tel:${siteConfig.contact.phone.replace(/\s+/g, '')}`} className="block text-gray-600 dark:text-gray-400 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors duration-300">{siteConfig.contact.phone}</a>
+                  <a href={`tel:${siteConfig.contact.whatsapp.replace(/\s+/g, '')}`} className="block text-gray-600 dark:text-gray-400 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors duration-300">{siteConfig.contact.whatsapp}</a>
                 </div>
               </div>
 
@@ -57,9 +58,8 @@ export default function ContactPage() {
                   <Mail className="w-6 h-6 text-orange-600 dark:text-orange-500" />
                 </div>
                 <div>
-                  {/* UPDATED: font-arimo and tracking-[0.15em] applied */}
                   <h4 className="font-arimo text-sm text-gray-900 dark:text-white font-bold uppercase tracking-[0.15em] mb-1 transition-colors duration-300">Digital Inquiries</h4>
-                  <a href="mailto:techoneheaters@gmail.com" className="text-cyan-700 dark:text-cyan-400 hover:underline transition-colors duration-300">techoneheaters@gmail.com</a>
+                  <a href={`mailto:${siteConfig.contact.email}`} className="text-cyan-700 dark:text-cyan-400 hover:underline transition-colors duration-300">{siteConfig.contact.email}</a>
                 </div>
               </div>
             </div>

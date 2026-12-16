@@ -4,7 +4,6 @@ import ManufacturingCategories from '../components/sections/ManufacturingCategor
 import AboutPreview from '../components/sections/AboutPreview';
 import ProductShowcase from '../components/sections/ProductShowcase';
 import IndustriesGrid from '../components/sections/IndustriesGrid';
-import Testimonials from '../components/sections/Testimonials';
 
 export default function Home() {
   return (
@@ -15,7 +14,6 @@ export default function Home() {
       <AboutPreview />
       <ProductShowcase />
       <IndustriesGrid />
-      <Testimonials /> 
     </main>
   );
 }

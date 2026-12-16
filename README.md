@@ -6,7 +6,7 @@
 ### Industrial Heating Solutions — Official Website
 
 > *"Our commitment isn't just to manufacture heaters; it is to engineer the reliable thermal infrastructure that keeps our clients' factories running without interruption."*
-> — **K. Ram**, Founder & Managing Director
+> — **Kadali Ram**, Founder & Managing Director
 
 ---
 
@@ -71,7 +71,7 @@
 | Route | Title | Key Sections / Components |
 |---|---|---|
 | `/` | **Home** | `Hero` → `ClientLogos` → `ManufacturingCategories` → `AboutPreview` → `ProductShowcase` → `IndustriesGrid` → `Testimonials` |
-| `/about` | **About Us** | Founder profile (K. Ram), company legacy, 4 core pillars |
+| `/about` | **About Us** | Founder profile (Kadali Ram), company legacy, 4 core pillars |
 | `/products` | **Product Catalog** | Full 3×3 grid of all 11 products with category badge and "View Specs" CTA |
 | `/products/[slug]` | **Product Detail** | Product image, description, feature grid, ISO/Export badges, PDF download, RFQ link |
 | `/gallery` | **Product Gallery** | Interactive thermal catalog: 4 products, multi-image per product, lightbox modal |
@@ -158,7 +158,7 @@ techone-heaters/
 │   ├── not-found.jsx                     # CUSTOM 404 — Blueprint grid, animated 404,
 │   │                                     #   industrial copywriting, recovery CTAs
 │   ├── about/
-│   │   └── page.jsx                      # Founder (K. Ram), Company Legacy, 4 Core Pillars
+│   │   └── page.jsx                      # Founder (Kadali Ram), Company Legacy, 4 Core Pillars
 │   ├── contact/
 │   │   └── page.jsx                      # Address, 2 phone numbers, email, RFQ form
 │   ├── gallery/
@@ -662,7 +662,7 @@ This project is built for [Vercel](https://vercel.com) — zero config required.
 **TECHONE HEATERS**
 *Premier Manufacturer, Exporter & Supplier of Industrial Electrical Heaters, Ovens, Furnaces & Thermal Systems*
 
-**Founded by:** K. Ram — Founder & Managing Director
+**Founded by:** Kadali Ram — Founder & Managing Director
 **Based in:** Jeedimetla, Hyderabad, Telangana, India
 
 ---

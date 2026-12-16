@@ -4,7 +4,8 @@ import { Star, Quote } from 'lucide-react';
 import SectionHeading from '../ui/SectionHeading';
 import Link from 'next/link';
 
-export default function Testimonials() {
+// UPDATED: Added { limit } here
+export default function Testimonials({ limit }) {
   const reviews = [
     {
       id: 1,
@@ -80,6 +81,9 @@ export default function Testimonials() {
     }
   ];
 
+  // UPDATED: This line slices the array down to 3 if a limit is passed
+  const displayReviews = limit ? reviews.slice(0, limit) : reviews;
+
   return (
     <section className="py-24 bg-gray-50 dark:bg-industrial-800 border-t border-gray-200 dark:border-white/5 transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -87,7 +91,8 @@ export default function Testimonials() {
         <SectionHeading title="Client Testimonials" subtitle="Proven Industry Performance" align="center" />
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-16">
-          {reviews.map((review) => (
+          {/* UPDATED: We map over displayReviews instead of reviews */}
+          {displayReviews.map((review) => (
             <div key={review.id} className="bg-white dark:bg-industrial-900 border border-gray-200 dark:border-white/10 p-8 relative flex flex-col h-full shadow-sm hover:shadow-xl dark:shadow-none transition-all duration-300 group">
               
               <Quote className="absolute top-6 right-6 w-12 h-12 text-gray-100 dark:text-white/5 group-hover:text-cyan-50 dark:group-hover:text-cyan-900/30 transition-colors duration-300" />
@@ -117,14 +122,16 @@ export default function Testimonials() {
           ))}
         </div>
 
-        {/* Call to Action Button */}
-        <div className="mt-16 text-center">
-          <Link href="/reviews" className="inline-flex items-center justify-center px-8 py-4 font-bold text-white uppercase tracking-wider bg-cyan-600 hover:bg-orange-600 transition-colors duration-300 shadow-md hover:shadow-xl">
-            Read All & Write a Review
-          </Link>
-        </div>
+        {/* UPDATED: The button only shows if a limit was passed */}
+        {limit && (
+          <div className="mt-16 text-center">
+            <Link href="/reviews" className="inline-flex items-center justify-center px-8 py-4 font-bold text-white uppercase tracking-wider bg-cyan-600 hover:bg-orange-600 transition-colors duration-300 shadow-md hover:shadow-xl">
+              Read All & Write a Review
+            </Link>
+          </div>
+        )}
 
       </div>
     </section>
   );
-}
+} 

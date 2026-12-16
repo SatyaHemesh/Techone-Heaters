@@ -54,7 +54,7 @@ ${name}`;
     
     // Reset the form after sending
     e.target.reset();
-  };
+  };  
 
   return (
     <div className="bg-white dark:bg-industrial-700 border border-gray-200 dark:border-white/10 p-8 shadow-2xl relative overflow-hidden transition-colors duration-300">
