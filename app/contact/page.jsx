@@ -48,8 +48,19 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <h4 className="font-arimo text-sm text-gray-900 dark:text-white font-bold uppercase tracking-[0.15em] mb-1 transition-colors duration-300">Direct Lines</h4>
-                  <a href={`tel:${siteConfig.contact.phone.replace(/\s+/g, '')}`} className="block text-gray-600 dark:text-gray-400 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors duration-300">{siteConfig.contact.phone}</a>
-                  <a href={`tel:${siteConfig.contact.whatsapp.replace(/\s+/g, '')}`} className="block text-gray-600 dark:text-gray-400 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors duration-300">{siteConfig.contact.whatsapp}</a>
+                  <a
+                      href={`tel:${siteConfig.contact.primary.replace(/\s+/g, '')}`}
+                      className="block text-gray-600 dark:text-gray-400 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors duration-300"
+                    >
+                      {siteConfig.contact.primary}
+                    </a>
+
+                    <a
+                      href={`tel:${siteConfig.contact.secondary.replace(/\s+/g, '')}`}
+                      className="block text-gray-600 dark:text-gray-400 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors duration-300"
+                    >
+                      {siteConfig.contact.secondary}
+                    </a>
                 </div>
               </div>
 
