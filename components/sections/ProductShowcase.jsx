@@ -1,6 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight } from 'lucide-react';
 import { products } from '../../data/products';
@@ -17,7 +18,7 @@ export default function ProductShowcase() {
         <SectionHeading title="Premium Heating Systems" subtitle="Our Product Range" />
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {products.map((product, index) => (
+          {products.filter(p => ['industrial-ovens', 'muffle-furnaces', 'ceramic-band-heater'].includes(p.id)).map((product, index) => (
             <motion.div key={product.id} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.78, delay: (index % 3) * 0.09 }}
               className="group relative bg-white dark:bg-industrial-700 border border-gray-200 dark:border-white/10 p-5 sm:p-6 flex flex-col h-full overflow-hidden hover:border-orange-500/50 dark:hover:border-orange-500/50 transition-colors duration-500 shadow-sm hover:shadow-xl dark:shadow-none"
             >
@@ -27,7 +28,7 @@ export default function ProductShowcase() {
               {/* Content */}
               <div className="relative z-10 grow">
               <a href={`/products/${product.id}/`} aria-label={`View ${product.name}`} className="relative mb-5 block aspect-[5/3] overflow-hidden rounded-sm bg-white border border-gray-200">
-                <Image src={product.photo || `/images/views/${product.id}.webp`} alt={product.photo ? product.name : `${product.name} illustration`} fill loading="lazy" className={`${product.photo ? "object-cover" : "object-contain"} transition-transform duration-500 hover:scale-105`} />
+                <Image src={product.preview} alt={product.photo ? product.name : `${product.name} illustration`} fill loading="lazy" className={`${product.photo ? "object-cover" : "object-contain"} transition-transform duration-500 hover:scale-105`} />
               </a>
               <span className="block mb-2 text-xs uppercase tracking-widest text-cyan-700 dark:text-cyan-400 font-semibold">{product.category}</span>
                 <h3 className="font-montserrat text-xl xl:text-[22px] font-bold text-gray-900 dark:text-white mb-3 tracking-tight leading-7 text-balance md:min-h-14 transition-colors duration-300">{product.name}</h3>
@@ -48,13 +49,14 @@ export default function ProductShowcase() {
               {/* CTA */}
               <div className="relative z-10 mt-auto pt-6 border-t border-gray-100 dark:border-white/10 transition-colors duration-300">
                 <a href={`/products/${product.id}`} className="inline-flex items-center text-sm font-bold text-cyan-700 dark:text-cyan-400 hover:text-cyan-600 dark:hover:text-cyan-300 uppercase tracking-wider group/link transition-colors duration-300">
-                  View Specifications 
+                  View product 
                   <ArrowRight className="w-4 h-4 ml-2 group-hover/link:translate-x-1 transition-transform" />
                 </a>
               </div>
             </motion.div>
           ))}
         </div>
+        <div className="text-center mt-10"><Link href="/products/" className="inline-flex rounded-md bg-orange-700 hover:bg-orange-800 text-white px-6 py-3 font-semibold">Browse all categories</Link></div>
       </div>
     </section>
   );

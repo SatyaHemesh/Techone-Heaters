@@ -10,8 +10,8 @@ await sharp('public/images/logo.png').resize(192, 192, {fit: 'inside', withoutEn
 
 mkdirSync('public/catalogs', {recursive:true});
 for (const item of products) {
-  if (!existsSync('public'+item.image)) throw Error(item.image);
-  const view = item.photo ? "public" + item.photo : `public/images/views/${item.id}.webp`;
+  if (item.image && !existsSync('public'+item.image)) throw Error(item.image);
+  const view = "public" + item.preview;
   if (!existsSync(view)) throw Error(`Missing product illustration: ${view}`);
   const doc = new jsPDF();
   doc.setFillColor('#122339').rect(0,0,210,42,'F');
@@ -19,7 +19,7 @@ for (const item of products) {
   doc.setFontSize(11).setTextColor('#ce480c').text('PRODUCT OVERVIEW  /  '+item.category.toUpperCase(),18,62);
   doc.setFontSize(22).setTextColor('#122339').text(item.name,18,80);
   doc.setFont('helvetica','normal').setFontSize(12).text(item.description,18,96,{maxWidth:170,lineHeightFactor:1.6});
-  doc.setFont('helvetica','bold').text('Features',18,143);
+  doc.setFont('helvetica','bold').text(item.catalogue ? 'Details to include in your enquiry' : 'Features',18,143);
   doc.setFont('helvetica','normal');
   item.features.forEach((feature,i)=>doc.text('-  '+feature,18,155+i*10));
   doc.setFont('helvetica','bold').text('Request a quotation',18,205);

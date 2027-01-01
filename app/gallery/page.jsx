@@ -9,7 +9,7 @@ const categories = ['All photos', 'Industrial Ovens', 'Muffle Furnaces', 'Contro
 const oven = 'industrial-ovens';
 const furnace = 'muffle-furnaces';
 // Legacy filenames describe unrelated products. Captions follow the visible equipment.
-const photo = (group, file, title, id) => ({
+const photo = (group, file, title, id = 'panel-boards') => ({
   group, title, id, src: '/images/product-gallery/' + file + '.jpeg'
 });
 const items = [

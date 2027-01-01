@@ -2,7 +2,7 @@
 
 import { siteConfig } from '../../lib/site';
 import { useEffect, useRef } from 'react';
-import { products } from '../../data/products';
+import { products, categories } from '../../data/products';
 import { Mail, MessageSquare } from 'lucide-react';
 
 export default function ContactForm() {
@@ -10,7 +10,8 @@ export default function ContactForm() {
   useEffect(() => {
     const id = new URLSearchParams(window.location.search).get('product');
     const selected = products.find(item => item.id === id);
-    if (selected) equipmentRef.current.value = selected.name;
+    if (equipmentRef.current) equipmentRef.current.value = id === 'other-furnace'
+      ? 'Other furnace' : selected?.name || 'Not Specified';
   }, []);
 
   const handleSubmit = (e) => {
@@ -97,11 +98,16 @@ ${name}`;
           <label htmlFor="equipment_type" className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-widest transition-colors">Equipment Type / Application</label>
           <select ref={equipmentRef} name="equipment_type" id="equipment_type" className="w-full bg-gray-50 dark:bg-industrial-900 border border-gray-200 dark:border-white/10 px-4 py-3 text-gray-900 dark:text-white focus:outline-none focus:border-cyan-500 transition-colors appearance-none">
             <option value="Not Specified">Select Equipment Type...</option>
-            {products.map(item => <option key={item.id}>{item.name}</option>)}
+            {categories.map(category => (
+              <optgroup label={category.name} key={category.id}>
+                {category.groups.flatMap(group => group.items).map(item => <option key={item.id}>{item.name}</option>)}
+                {category.id === 'furnaces' && <option>Other furnace</option>}
+              </optgroup>
+            ))}
             <option value="Band / Strip Heaters">Band / Strip Heaters</option>
             <option value="Immersion / Tubular Heaters">Immersion / Tubular Heaters</option>
             <option value="Industrial Ovens & Furnaces">Industrial Ovens & Furnaces</option>
-            <option value="Thermocouples & Sensors">Thermocouples & Sensors</option>
+
             <option value="Custom Engineering Solution">Custom Engineering Solution</option>
           </select>
         </div>

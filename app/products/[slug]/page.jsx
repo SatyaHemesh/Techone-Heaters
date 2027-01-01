@@ -54,7 +54,7 @@ export default async function ProductDetailPage({ params }) {
           <div>
             <div className="mb-8 border-b border-gray-200 dark:border-white/10 pb-8 transition-colors duration-300">
               <span className="text-cyan-600 dark:text-cyan-400 font-bold uppercase tracking-[0.2em] text-sm mb-2 block transition-colors">
-                Category: {product.category}
+                <Link href={`/products/#${product.categoryId}`} className="hover:underline">{product.category}</Link> · {product.subcategory}
               </span>
               <h1 className="font-montserrat text-3xl sm:text-4xl xl:text-5xl font-bold text-gray-900 dark:text-white leading-tight tracking-tight text-balance mb-5 transition-colors">
                 {product.name}
@@ -64,10 +64,15 @@ export default async function ProductDetailPage({ params }) {
               </p>
             </div>
 
+            {product.id === 'industrial-ovens' && (
+              <Link href="/products/#ovens" className="mb-8 inline-block font-semibold text-cyan-800 dark:text-cyan-400 underline underline-offset-4">
+                Explore oven types, cabinets and conveyors
+              </Link>
+            )}
             {/* Features List */}
             <div className="mb-12">
               <h3 className="text-gray-900 dark:text-white font-bold uppercase tracking-widest mb-6 flex items-center gap-2 transition-colors">
-                <Cpu className="w-5 h-5 text-orange-500" /> Core Engineering Features
+                <Cpu className="w-5 h-5 text-orange-500" /> {product.catalogue ? 'Details for your quote' : 'Core engineering features'}
               </h3>
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {product.features.map((feature, idx) => (

@@ -1,6 +1,6 @@
 'use client';
 
-import { Settings2, Flame, ThermometerSun, Box } from 'lucide-react';
+import { Settings2, Flame, ThermometerSun, Box, Fan, SlidersHorizontal } from 'lucide-react';
 import Link from 'next/link';
 
 export default function ManufacturingCategories() {
@@ -9,13 +9,13 @@ export default function ManufacturingCategories() {
       title: "Industrial Ovens",
       desc: "Chamber ovens for drying, curing and powder coating applications.",
       icon: <Box className="w-8 h-8 text-orange-600 dark:text-orange-500" />,
-      link: "/products/industrial-ovens/"
+      link: "/products/#ovens"
     },
     {
-      title: "Muffle Furnaces",
+      title: "Industrial Furnaces",
       desc: "Insulated chambers for laboratory and industrial heat treatment.",
       icon: <Flame className="w-8 h-8 text-cyan-600 dark:text-cyan-400" />,
-      link: "/products/muffle-furnaces/"
+      link: "/products/#furnaces"
     },
     {
       title: "Industrial Heaters",
@@ -24,10 +24,22 @@ export default function ManufacturingCategories() {
       link: "/products/#heaters"
     },
     {
-      title: "Sensors & Controls",
+      title: "Heating Equipment",
+      desc: "Hot air blowers and steam boxes for industrial processing.",
+      icon: <Fan className="w-8 h-8 text-cyan-600 dark:text-cyan-400" />,
+      link: "/products/#equipment"
+    },
+    {
+      title: "Temperature Sensors",
       desc: "Precision Thermocouples (J, K, R, S, B type) and RTD sensors for highly accurate thermal regulation.",
       icon: <ThermometerSun className="w-8 h-8 text-cyan-600 dark:text-cyan-400" />,
-      link: "/products/thermocouples-and-sensors/"
+      link: "/products/#sensors"
+    },
+    {
+      title: "Electrical Controls",
+      desc: "Panel boards for monitoring and controlling heating equipment.",
+      icon: <SlidersHorizontal className="w-8 h-8 text-orange-600 dark:text-orange-500" />,
+      link: "/products/#controls"
     }
   ];
 
@@ -50,7 +62,7 @@ export default function ManufacturingCategories() {
         </div>
 
         {/* Categories Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {categories.map((cat, idx) => (
             <div key={idx} className="group bg-white dark:bg-industrial-900 border border-gray-200 dark:border-white/10 p-8 hover:border-orange-500/50 dark:hover:border-orange-500/50 transition-all duration-300 shadow-sm hover:shadow-xl dark:shadow-none flex flex-col h-full">
               
