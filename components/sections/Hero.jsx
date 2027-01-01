@@ -33,9 +33,9 @@ export default function HeroSection() {
         >
           {/* UPDATED: Changed to use the utility class 'font-montserrat' */}
           <h1 className="font-montserrat text-4xl sm:text-5xl md:text-7xl font-extrabold text-gray-900 dark:text-white tracking-tight uppercase leading-tight drop-shadow-2xl transition-colors duration-300">
-            Industrial Heating <br className="hidden sm:block" />
+            Industrial Ovens, <br className="hidden sm:block" />
             <span className="text-transparent bg-clip-text bg-linear-to-r from-orange-600 to-red-600 dark:from-orange-500 dark:to-red-600 border-b-2 sm:border-b-4 border-orange-500 inline-block pb-1 sm:pb-2 mt-2 sm:mt-0">
-              Engineered for Maximum Performance
+              Muffle Furnaces & Heaters
             </span>
           </h1>
         </div>
@@ -44,7 +44,7 @@ export default function HeroSection() {
         <p
           className="mt-6 text-sm sm:text-base md:text-xl text-gray-600 dark:text-gray-400 max-w-3xl leading-relaxed px-2 sm:px-0 transition-colors duration-300"
         >
-          Reliable Manufacturers, Exporters & Suppliers of Industrial Heating Systems, Ovens, Furnaces, Thermocouples, and Thermal Components. Trusted by factories worldwide.
+          Manufactured in Jeedimetla, Hyderabad, for industrial drying, curing, heat treatment and process heating.
         </p>
 
         {/* Call to Action Buttons */}

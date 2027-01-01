@@ -1,5 +1,22 @@
 export const products = [
   {
+    id: "industrial-ovens",
+    name: "Industrial Ovens",
+    category: "Ovens",
+    photo: "/images/product-gallery/cartridge-heater-1.jpeg",
+    image: "/images/product-gallery/band-heater-4.jpeg",
+    description: "Custom industrial ovens for drying, curing and powder coating. Tell us your batch size, chamber dimensions and target temperature so we can help select a configuration.",
+    features: ["Custom chamber dimensions", "Insulated doors", "Temperature control panel"],
+  },
+  {
+    id: "muffle-furnaces",
+    name: "Muffle Furnaces",
+    category: "Furnaces",
+    image: "/images/products/muffle-furnace.png",
+    description: "Insulated furnaces for laboratory and industrial applications. Confirm operating limits and installation requirements for the selected model.",
+    features: ["Up to 1400 degrees", "Advanced thermoinsulation", "Insulated enclosure"],
+  },
+  {
     id: "ceramic-band-heater",
     name: "Ceramic Band Heater",
     category: "Heaters",
@@ -71,14 +88,6 @@ export const products = [
     image: "/images/products/high-density-bobbin-air-heater.png",
     description: "Used in high hot air flow guns, such as LEISTER equipment used in the packaging industry.",
     features: ["High hot air flow", "Packaging industry ready", "Bobbin design"],
-  },
-  {
-    id: "muffle-furnaces",
-    name: "Muffle Furnaces",
-    category: "Furnaces",
-    image: "/images/products/muffle-furnace.png",
-    description: "Insulated furnaces for laboratory and industrial applications. Confirm operating limits and installation requirements for the selected model.",
-    features: ["Up to 1400 degrees", "Advanced thermoinsulation", "Insulated enclosure"],
   },
   {
     id: "thermocouples-and-sensors",

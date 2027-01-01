@@ -5,8 +5,8 @@ import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 
 export const metadata = {
-  title: 'Industrial Heaters & Furnaces',
-  description: 'Explore our complete catalog of industrial heating solutions including Band Heaters, Tubular Heaters, and Muffle Furnaces.',
+  title: 'Industrial Ovens, Muffle Furnaces & Heaters',
+  description: 'Explore our complete catalog of industrial heating solutions including industrial ovens, muffle furnaces and heaters.',
 };
 
 export default function ProductsPage() {
@@ -21,10 +21,10 @@ export default function ProductsPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-16">
           {products.map((product) => (
-            <div key={product.id} className="group relative bg-white dark:bg-industrial-700 border border-gray-200 dark:border-white/10 p-8 flex flex-col h-full hover:border-cyan-500/50 dark:hover:border-cyan-500/50 transition-colors duration-500 shadow-sm hover:shadow-xl dark:shadow-2xl">
+            <div key={product.id} id={product.id === "ceramic-band-heater" ? "heaters" : undefined} className="scroll-mt-28 group relative bg-white dark:bg-industrial-700 border border-gray-200 dark:border-white/10 p-8 flex flex-col h-full hover:border-cyan-500/50 dark:hover:border-cyan-500/50 transition-colors duration-500 shadow-sm hover:shadow-xl dark:shadow-2xl">
               
               <a href={`/products/${product.id}/`} aria-label={`View ${product.name}`} className="relative mb-5 block aspect-[5/3] overflow-hidden rounded-sm bg-white border border-gray-200">
-                <Image src={`/images/views/${product.id}.webp`} alt={`${product.name} illustration`} fill loading="lazy" className="object-contain transition-transform duration-500 hover:scale-105" />
+                <Image src={product.photo || `/images/views/${product.id}.webp`} alt={product.photo ? product.name : `${product.name} illustration`} fill loading="lazy" className={`${product.photo ? "object-cover" : "object-contain"} transition-transform duration-500 hover:scale-105`} />
               </a>
               <span className="block mb-2 text-xs uppercase tracking-widest text-cyan-700 dark:text-cyan-400 font-semibold">{product.category}</span>
               {/* Content */}
@@ -36,7 +36,7 @@ export default function ProductsPage() {
               {/* Action */}
               <Link href={`/products/${product.id}`} className="mt-auto relative inline-flex items-center justify-center px-6 py-3 font-bold text-gray-800 dark:text-white hover:text-white uppercase tracking-wider bg-gray-100 dark:bg-white/5 border border-gray-300 dark:border-white/20 hover:bg-cyan-600 dark:hover:bg-cyan-600 hover:border-cyan-500 transition-all duration-300 group/btn">
                 <span className="flex items-center gap-2">
-                  View Specs <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
+                  View Product <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
                 </span>
               </Link>
             </div>

@@ -1,33 +1,33 @@
 'use client';
 
-import { Settings2, Droplets, ThermometerSun, Box } from 'lucide-react';
+import { Settings2, Flame, ThermometerSun, Box } from 'lucide-react';
 import Link from 'next/link';
 
 export default function ManufacturingCategories() {
   const categories = [
     {
-      title: "Band & Strip Heaters",
-      desc: "Mica and Ceramic insulated heaters engineered for plastic injection moulding and extrusion machinery.",
-      icon: <Settings2 className="w-8 h-8 text-orange-600 dark:text-orange-500" />,
-      link: "/products"
-    },
-    {
-      title: "Tubular & Immersion",
-      desc: "Heavy-duty liquid and chemical heating elements built with high-grade, corrosion-resistant outer sheaths.",
-      icon: <Droplets className="w-8 h-8 text-cyan-600 dark:text-cyan-400" />,
-      link: "/products"
-    },
-    {
-      title: "Ovens & Furnaces",
-      desc: "Custom-built industrial ovens and high-temperature muffle furnaces reaching up to 1400°C.",
+      title: "Industrial Ovens",
+      desc: "Chamber ovens for drying, curing and powder coating applications.",
       icon: <Box className="w-8 h-8 text-orange-600 dark:text-orange-500" />,
-      link: "/products"
+      link: "/products/industrial-ovens/"
+    },
+    {
+      title: "Muffle Furnaces",
+      desc: "Insulated chambers for laboratory and industrial heat treatment.",
+      icon: <Flame className="w-8 h-8 text-cyan-600 dark:text-cyan-400" />,
+      link: "/products/muffle-furnaces/"
+    },
+    {
+      title: "Industrial Heaters",
+      desc: "Band, strip, immersion, tubular and cartridge heaters for process equipment.",
+      icon: <Settings2 className="w-8 h-8 text-orange-600 dark:text-orange-500" />,
+      link: "/products/#heaters"
     },
     {
       title: "Sensors & Controls",
       desc: "Precision Thermocouples (J, K, R, S, B type) and RTD sensors for highly accurate thermal regulation.",
       icon: <ThermometerSun className="w-8 h-8 text-cyan-600 dark:text-cyan-400" />,
-      link: "/products"
+      link: "/products/thermocouples-and-sensors/"
     }
   ];
 

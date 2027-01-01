@@ -10,7 +10,7 @@ export default function Footer() {
   const pathname = usePathname();
   return (
     <>
-    {!/^\/reviews\/?$/.test(pathname) && (
+    {/^\/contact\/?$/.test(pathname) && (
       <section aria-label="Customer feedback" className="border-t border-orange-500/30 bg-orange-50 dark:bg-[#201912]">
         <div className="mx-auto max-w-7xl px-5 lg:px-8 py-9 flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="flex flex-col sm:flex-row gap-4 items-center text-center sm:text-left">
@@ -61,10 +61,10 @@ export default function Footer() {
           <div>
             <h4 className="font-arimo text-gray-900 dark:text-white font-bold uppercase tracking-[0.15em] mb-6 transition-colors">Equipment</h4>
             <ul className="grid grid-cols-2 lg:grid-cols-1 gap-y-3 gap-x-2">
-              <li><Link href="/products" className="text-gray-600 dark:text-gray-400 hover:text-cyan-600 dark:hover:text-cyan-400 text-sm transition-colors">Band Heaters</Link></li>
-              <li><Link href="/products" className="text-gray-600 dark:text-gray-400 hover:text-cyan-600 dark:hover:text-cyan-400 text-sm transition-colors">Immersion Heaters</Link></li>
-              <li><Link href="/products" className="text-gray-600 dark:text-gray-400 hover:text-cyan-600 dark:hover:text-cyan-400 text-sm transition-colors">Muffle Furnaces</Link></li>
-              <li><Link href="/products" className="text-gray-600 dark:text-gray-400 hover:text-cyan-600 dark:hover:text-cyan-400 text-sm transition-colors">Thermocouples</Link></li>
+              <li><Link href="/products/industrial-ovens/" className="text-gray-600 dark:text-gray-400 hover:text-cyan-600 dark:hover:text-cyan-400 text-sm transition-colors">Industrial Ovens</Link></li>
+              <li><Link href="/products/immersion-heaters/" className="text-gray-600 dark:text-gray-400 hover:text-cyan-600 dark:hover:text-cyan-400 text-sm transition-colors">Immersion Heaters</Link></li>
+              <li><Link href="/products/muffle-furnaces/" className="text-gray-600 dark:text-gray-400 hover:text-cyan-600 dark:hover:text-cyan-400 text-sm transition-colors">Muffle Furnaces</Link></li>
+              <li><Link href="/products/thermocouples-and-sensors/" className="text-gray-600 dark:text-gray-400 hover:text-cyan-600 dark:hover:text-cyan-400 text-sm transition-colors">Thermocouples</Link></li>
             </ul>
           </div>
 
@@ -97,7 +97,7 @@ export default function Footer() {
               </div>
               <div className="sm:col-span-2 flex items-center gap-4 border-t border-gray-200 dark:border-white/10 pt-4">
                 <span className="text-xs uppercase font-bold tracking-widest text-gray-600 dark:text-gray-400">GSTIN</span>
-                <span className="font-mono text-sm tracking-wide text-gray-900 dark:text-gray-200 select-all">{siteConfig.company.gstin}</span>
+                <span className="font-montserrat text-sm font-semibold tracking-normal tabular-nums text-gray-900 dark:text-gray-200 select-all">{siteConfig.company.gstin}</span>
               </div>
             </div>
           </div>

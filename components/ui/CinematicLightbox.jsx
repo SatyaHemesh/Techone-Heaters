@@ -8,8 +8,8 @@ export default function CinematicLightbox({ product }) {
   const [selected, setSelected] = useState(0);
   const dialog = useRef(null);
   const views = [
-    { label: 'Product image', src: `/images/views/${product.id}.webp`, icon: ImageIcon },
-    { label: 'Technical sheet', src: product.image, icon: FileText },
+    { label: 'Product image', src: product.photo || `/images/views/${product.id}.webp`, icon: ImageIcon },
+    { label: product.photo ? 'Another oven' : 'Technical sheet', src: product.image, icon: FileText },
   ];
   const { src, label } = views[selected];
   const alt = product.name + ' — ' + label;
@@ -32,7 +32,7 @@ export default function CinematicLightbox({ product }) {
         </span>
       </button>
       <div className="mt-4 text-sm text-gray-600 dark:text-gray-400 flex flex-wrap justify-between gap-3">
-        <span>{selected ? 'Confirm specifications before ordering.' : 'AI illustration · Actual design may vary.'}</span>
+        <span>{product.photo ? 'Workshop photograph' : selected ? 'Confirm specifications before ordering.' : 'AI illustration · Actual design may vary.'}</span>
         <a className="text-cyan-800 dark:text-cyan-400 underline underline-offset-4" href={src} target="_blank" rel="noopener noreferrer">Open full size</a>
       </div>
       <dialog ref={dialog} aria-label={alt} onClick={e => { if (e.target === dialog.current) dialog.current.close(); }}

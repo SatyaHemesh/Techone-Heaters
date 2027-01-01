@@ -11,7 +11,7 @@ await sharp('public/images/logo.png').resize(192, 192, {fit: 'inside', withoutEn
 mkdirSync('public/catalogs', {recursive:true});
 for (const item of products) {
   if (!existsSync('public'+item.image)) throw Error(item.image);
-  const view = `public/images/views/${item.id}.webp`;
+  const view = item.photo ? "public" + item.photo : `public/images/views/${item.id}.webp`;
   if (!existsSync(view)) throw Error(`Missing product illustration: ${view}`);
   const doc = new jsPDF();
   doc.setFillColor('#122339').rect(0,0,210,42,'F');
