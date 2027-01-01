@@ -56,10 +56,10 @@ export default async function ProductDetailPage({ params }) {
               <span className="text-cyan-600 dark:text-cyan-400 font-bold uppercase tracking-[0.2em] text-sm mb-2 block transition-colors">
                 Category: {product.category}
               </span>
-              <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900 dark:text-white uppercase tracking-tight mb-6 transition-colors">
+              <h1 className="font-montserrat text-3xl sm:text-4xl xl:text-5xl font-bold text-gray-900 dark:text-white leading-tight tracking-tight text-balance mb-5 transition-colors">
                 {product.name}
               </h1>
-              <p className="text-gray-600 dark:text-gray-400 text-lg leading-relaxed transition-colors">
+              <p className="font-arimo text-gray-700 dark:text-gray-300 text-base sm:text-lg leading-relaxed transition-colors">
                 {product.description}
               </p>
             </div>
@@ -73,7 +73,7 @@ export default async function ProductDetailPage({ params }) {
                 {product.features.map((feature, idx) => (
                   <li key={idx} className="bg-white dark:bg-industrial-800 border border-gray-200 dark:border-white/5 p-4 flex items-start gap-3 transition-colors duration-300 shadow-sm dark:shadow-none">
                     <div className="w-1.5 h-1.5 rounded-full bg-cyan-500 mt-2 shrink-0"></div>
-                    <span className="text-sm font-semibold text-gray-700 dark:text-gray-300 transition-colors">{feature}</span>
+                    <span className="font-arimo text-base font-medium text-gray-700 dark:text-gray-300 transition-colors">{feature}</span>
                   </li>
                 ))}
               </ul>

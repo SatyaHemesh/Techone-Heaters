@@ -21,15 +21,15 @@ export default function ProductsPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-16">
           {products.map((product) => (
-            <div key={product.id} id={product.id === "ceramic-band-heater" ? "heaters" : undefined} className="scroll-mt-28 group relative bg-white dark:bg-industrial-700 border border-gray-200 dark:border-white/10 p-8 flex flex-col h-full hover:border-cyan-500/50 dark:hover:border-cyan-500/50 transition-colors duration-500 shadow-sm hover:shadow-xl dark:shadow-2xl">
+            <div key={product.id} id={product.id === "ceramic-band-heater" ? "heaters" : undefined} className="scroll-mt-28 group relative bg-white dark:bg-industrial-700 border border-gray-200 dark:border-white/10 p-5 sm:p-6 flex flex-col h-full hover:border-cyan-500/50 dark:hover:border-cyan-500/50 transition-colors duration-500 shadow-sm hover:shadow-xl dark:shadow-2xl">
               
               <a href={`/products/${product.id}/`} aria-label={`View ${product.name}`} className="relative mb-5 block aspect-[5/3] overflow-hidden rounded-sm bg-white border border-gray-200">
                 <Image src={product.photo || `/images/views/${product.id}.webp`} alt={product.photo ? product.name : `${product.name} illustration`} fill loading="lazy" className={`${product.photo ? "object-cover" : "object-contain"} transition-transform duration-500 hover:scale-105`} />
               </a>
               <span className="block mb-2 text-xs uppercase tracking-widest text-cyan-700 dark:text-cyan-400 font-semibold">{product.category}</span>
               {/* Content */}
-              <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-3 tracking-wide transition-colors duration-300">{product.name}</h3>
-              <p className="text-sm text-gray-600 dark:text-gray-400 mb-8 leading-relaxed grow transition-colors duration-300">
+              <h3 className="font-montserrat text-xl xl:text-[22px] font-bold text-gray-900 dark:text-white mb-3 tracking-tight leading-7 text-balance md:min-h-14 transition-colors duration-300">{product.name}</h3>
+              <p className="font-arimo text-base text-gray-700 dark:text-gray-300 mb-8 leading-6 grow transition-colors duration-300">
                 {product.description}
               </p>
 
