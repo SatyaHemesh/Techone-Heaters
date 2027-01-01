@@ -1,12 +1,12 @@
 'use client';
 
+import { siteConfig } from '../../lib/site';
 import { useState } from 'react';
-import { Star, Send, CheckCircle } from 'lucide-react';
+import { Star, Send } from 'lucide-react';
 
 export default function ReviewForm() {
   const [rating, setRating] = useState(0);
   const [hoveredRating, setHoveredRating] = useState(0);
-  const [isSubmitted, setIsSubmitted] = useState(false);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -27,13 +27,9 @@ export default function ReviewForm() {
 ${review}`;
 
     // Directing to WhatsApp
-    const whatsappUrl = `https://wa.me/919177776501?text=${encodeURIComponent(message)}`;
-    window.open(whatsappUrl, '_blank');
+    const whatsappUrl = `https://wa.me/${siteConfig.contact.primary.replace(/\D/g, '')}?text=${encodeURIComponent(message)}`;
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
 
-    setIsSubmitted(true);
-    e.target.reset();
-    setRating(0);
-    setTimeout(() => setIsSubmitted(false), 5000);
   };
 
   return (
@@ -46,13 +42,7 @@ ${review}`;
           <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2 uppercase tracking-wide transition-colors">Leave a Review</h3>
           <p className="text-sm text-gray-600 dark:text-gray-400 mb-8 transition-colors">Help us improve by sharing your experience with Techone Heaters.</p>
 
-          {isSubmitted ? (
-            <div className="flex flex-col items-center justify-center py-12 text-center">
-              <CheckCircle className="w-16 h-16 text-green-500 mb-4" />
-              <h4 className="text-xl font-bold text-gray-900 dark:text-white mb-2">Review Submitted!</h4>
-              <p className="text-gray-600 dark:text-gray-400 text-sm">Thank you for your feedback. We appreciate your business.</p>
-            </div>
-          ) : (
+          <p>Tap Send in WhatsApp to finish.</p>
             <form onSubmit={handleSubmit} className="space-y-6">
               
               {/* Interactive Star Rating */}
@@ -61,7 +51,7 @@ ${review}`;
                 <div className="flex gap-2">
                   {[1, 2, 3, 4, 5].map((star) => (
                     <button
-                      key={star}
+                      key={star} aria-label={`${star} stars`} aria-pressed={rating === star}
                       type="button"
                       onClick={() => setRating(star)}
                       onMouseEnter={() => setHoveredRating(star)}
@@ -83,18 +73,18 @@ ${review}`;
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <label className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-widest transition-colors">Full Name</label>
-                  <input required type="text" name="name" className="w-full bg-white dark:bg-industrial-900 border border-gray-200 dark:border-white/10 px-4 py-3 text-gray-900 dark:text-white focus:border-cyan-500 transition-colors" placeholder="e.g. Rahul Verma" />
+                  <label htmlFor="name" className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-widest transition-colors">Full Name</label>
+                  <input required type="text" name="name" id="name" className="w-full bg-white dark:bg-industrial-900 border border-gray-200 dark:border-white/10 px-4 py-3 text-gray-900 dark:text-white focus:border-cyan-500 transition-colors" placeholder="e.g. Rahul Verma" />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-widest transition-colors">Company / Factory Name</label>
-                  <input required type="text" name="company" className="w-full bg-white dark:bg-industrial-900 border border-gray-200 dark:border-white/10 px-4 py-3 text-gray-900 dark:text-white focus:border-cyan-500 transition-colors" placeholder="e.g. Heavy Industries Ltd." />
+                  <label htmlFor="company" className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-widest transition-colors">Company / Factory Name</label>
+                  <input required type="text" name="company" id="company" className="w-full bg-white dark:bg-industrial-900 border border-gray-200 dark:border-white/10 px-4 py-3 text-gray-900 dark:text-white focus:border-cyan-500 transition-colors" placeholder="e.g. Heavy Industries Ltd." />
                 </div>
               </div>
 
               <div className="space-y-2">
-                <label className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-widest transition-colors">Your Review</label>
-                <textarea required name="review" rows="4" className="w-full bg-white dark:bg-industrial-900 border border-gray-200 dark:border-white/10 px-4 py-3 text-gray-900 dark:text-white focus:border-cyan-500 transition-colors resize-none" placeholder="Tell us about the product quality, engineering support, and delivery speed..."></textarea>
+                <label htmlFor="review" className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-widest transition-colors">Your Review</label>
+                <textarea required name="review" id="review" rows="4" className="w-full bg-white dark:bg-industrial-900 border border-gray-200 dark:border-white/10 px-4 py-3 text-gray-900 dark:text-white focus:border-cyan-500 transition-colors resize-none" placeholder="Tell us about the product quality, engineering support, and delivery speed..."></textarea>
               </div>
 
               <button 
@@ -102,10 +92,9 @@ ${review}`;
                 disabled={rating === 0}
                 className="w-full group relative flex items-center justify-center gap-2 px-8 py-4 font-bold text-gray-700 dark:text-white hover:text-white uppercase tracking-wider bg-gray-100 dark:bg-white/5 border border-gray-300 dark:border-white/20 hover:bg-cyan-600 dark:hover:bg-cyan-600 hover:border-cyan-500 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                Submit Review <Send className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                Open WhatsApp <Send className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </button>
             </form>
-          )}
         </div>
       </div>
     </section>

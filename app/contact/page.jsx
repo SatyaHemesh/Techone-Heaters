@@ -4,7 +4,7 @@ import { MapPin, Phone, Mail } from 'lucide-react';
 import { siteConfig } from '../../lib/site'; // Added import
 
 export const metadata = {
-  title: 'Contact Us | TECHONE HEATERS',
+  title: 'Contact Us',
   description: 'Request a quotation or contact our engineering team for custom industrial heating solutions.',
 };
 

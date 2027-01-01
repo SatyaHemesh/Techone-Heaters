@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Image from 'next/image';
 // Brought in ChevronLeft and ChevronRight for image navigation!
 import { ArrowRight, ZoomIn, X, ChevronLeft, ChevronRight } from 'lucide-react';
@@ -9,6 +9,19 @@ import { motion, AnimatePresence } from 'framer-motion';
 export default function ShowcaseGallery() {
   const [activeItem, setActiveItem] = useState(0);
   const [isOpen, setIsOpen] = useState(false);
+  useEffect(() => {
+    if (!isOpen) return;
+    const original = document.body.style.overflow;
+    const close = event => { if (event.key === 'Escape') setIsOpen(false); };
+    document.body.style.overflow = 'hidden';
+    document.addEventListener('keydown', close);
+    return () => {
+      document.body.style.overflow = original;
+      document.removeEventListener('keydown', close);
+    };
+  }, []);
+
+
   
   // NEW: State to track which specific image of the product we are viewing
   const [imageIndex, setImageIndex] = useState(0);
@@ -91,7 +104,7 @@ export default function ShowcaseGallery() {
           {products.map((product, idx) => (
             <div 
               key={idx}
-              onClick={() => handleProductChange(idx)} 
+              role="button" tabIndex={0} onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); handleProductChange(idx); } }} onClick={() => handleProductChange(idx)} 
               className={`group relative py-8 border-b border-gray-300 dark:border-white/10 cursor-pointer flex justify-between items-center transition-all duration-300 overflow-hidden ${
                 activeItem === idx 
                   ? 'bg-white dark:bg-industrial-800 shadow-md dark:shadow-none' 
@@ -176,7 +189,7 @@ export default function ShowcaseGallery() {
             )}
             
             <button 
-              onClick={() => setIsOpen(true)}
+              aria-label="Expand image" onClick={() => setIsOpen(true)}
               className="relative z-20 flex items-center gap-2 px-8 py-4 bg-gray-900 dark:bg-white text-white dark:text-gray-900 font-bold uppercase tracking-widest text-sm hover:bg-orange-600 dark:hover:bg-orange-500 hover:text-white transition-all duration-300 transform translate-y-0 opacity-100 lg:translate-y-4 lg:opacity-0 lg:group-hover:translate-y-0 lg:group-hover:opacity-100"
             >
               View Full Image
@@ -188,10 +201,10 @@ export default function ShowcaseGallery() {
         {/* NEW: Left/Right Quick Arrows for the Preview Window */}
         {products[activeItem].images.length > 1 && (
           <>
-            <button onClick={prevImage} className="absolute left-4 top-1/2 -translate-y-1/2 z-30 p-2 bg-white/80 dark:bg-black/50 hover:bg-orange-600 text-gray-900 dark:text-white hover:text-white rounded-full transition-colors opacity-0 group-hover:opacity-100">
+            <button aria-label="Previous image" onClick={prevImage} className="absolute left-4 top-1/2 -translate-y-1/2 z-30 p-2 bg-white/80 dark:bg-black/50 hover:bg-orange-600 text-gray-900 dark:text-white hover:text-white rounded-full transition-colors lg:opacity-0 group-hover:opacity-100 focus:opacity-100">
               <ChevronLeft className="w-6 h-6" />
             </button>
-            <button onClick={nextImage} className="absolute right-4 top-1/2 -translate-y-1/2 z-30 p-2 bg-white/80 dark:bg-black/50 hover:bg-orange-600 text-gray-900 dark:text-white hover:text-white rounded-full transition-colors opacity-0 group-hover:opacity-100">
+            <button aria-label="Next image" onClick={nextImage} className="absolute right-4 top-1/2 -translate-y-1/2 z-30 p-2 bg-white/80 dark:bg-black/50 hover:bg-orange-600 text-gray-900 dark:text-white hover:text-white rounded-full transition-colors lg:opacity-0 group-hover:opacity-100 focus:opacity-100">
               <ChevronRight className="w-6 h-6" />
             </button>
           </>
@@ -222,13 +235,13 @@ export default function ShowcaseGallery() {
             {products[activeItem].images.length > 1 && (
               <>
                 <button 
-                  onClick={prevImage}
+                  aria-label="Previous image" onClick={prevImage}
                   className="absolute left-4 sm:left-8 top-1/2 -translate-y-1/2 p-3 text-white/50 hover:text-white hover:bg-white/10 rounded-full transition-all z-50"
                 >
                   <ChevronLeft className="w-10 h-10" />
                 </button>
                 <button 
-                  onClick={nextImage}
+                  aria-label="Next image" onClick={nextImage}
                   className="absolute right-4 sm:right-8 top-1/2 -translate-y-1/2 p-3 text-white/50 hover:text-white hover:bg-white/10 rounded-full transition-all z-50"
                 >
                   <ChevronRight className="w-10 h-10" />

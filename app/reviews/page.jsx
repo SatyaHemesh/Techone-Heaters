@@ -1,9 +1,8 @@
-import Testimonials from '../../components/sections/Testimonials';
 import ReviewForm from '../../components/sections/ReviewForm';
 
 export const metadata = {
-  title: 'Client Reviews | Techone Heaters',
-  description: 'Read what our industrial clients have to say about our heating solutions, or leave your own feedback.',
+  title: 'Client Reviews',
+  description: 'Share feedback directly with Techone Heaters.',
 };
 
 export default function ReviewsPage() {
@@ -16,12 +15,11 @@ export default function ReviewsPage() {
         </h1>
         <div className="w-24 h-1 bg-cyan-500 mx-auto mb-6"></div>
         <p className="max-w-2xl mx-auto text-gray-600 dark:text-gray-400 transition-colors">
-          We pride ourselves on delivering export-quality thermal engineering. Read what our partners have to say about our products and services.
+          Share your experience privately with our team on WhatsApp.
         </p>
       </div>
 
       {/* The Components we already built! */}
-      <Testimonials />
       <ReviewForm />
     </main>
   );

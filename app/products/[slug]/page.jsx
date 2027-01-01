@@ -19,7 +19,7 @@ export async function generateMetadata({ params }) {
   if (!product) return { title: 'Product Not Found' };
   
   return {
-    title: `${product.name} | TECHONE HEATERS`,
+    title: `${product.name}`,
     description: product.description,
   };
 }
@@ -38,7 +38,7 @@ export default async function ProductDetailPage({ params }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Breadcrumb Navigation */}
-        <div className="flex items-center gap-2 text-sm text-gray-500 font-bold uppercase tracking-widest mb-12">
+        <div className="flex flex-wrap items-center gap-2 text-sm text-gray-500 font-bold uppercase tracking-widest mb-12">
           <Link href="/" className="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Home</Link>
           <ChevronRight className="w-4 h-4" />
           <Link href="/products" className="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Catalog</Link>
@@ -107,7 +107,7 @@ export default async function ProductDetailPage({ params }) {
             {/* Industrial Trust Badges */}
             <div className="flex gap-4 mb-12">
               <div className="flex items-center gap-2 bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400 border border-green-200 dark:border-green-900/50 px-4 py-2 text-xs font-bold uppercase tracking-wider transition-colors duration-300">
-                <ShieldAlert className="w-4 h-4" /> ISO Certified
+                <ShieldAlert className="w-4 h-4" /> Custom options
               </div>
               <div className="flex items-center gap-2 bg-cyan-50 dark:bg-cyan-900/20 text-cyan-700 dark:text-cyan-400 border border-cyan-200 dark:border-cyan-900/50 px-4 py-2 text-xs font-bold uppercase tracking-wider transition-colors duration-300">
                 Export Quality
@@ -119,7 +119,7 @@ export default async function ProductDetailPage({ params }) {
               
               {/* Primary Action: Request Quote */}
               <Link 
-                href="/contact" 
+                href={`/contact/?product=${product.id}`} 
                 className="flex items-center justify-center gap-2 px-6 py-4 font-bold text-white uppercase tracking-widest text-sm bg-orange-600 hover:bg-orange-700 transition-all duration-300 rounded-sm shadow-md hover:shadow-orange-600/30 group h-full"
               >
                 <Send className="w-5 h-5 group-hover:-translate-y-1 transition-transform" />

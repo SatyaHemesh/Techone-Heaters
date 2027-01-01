@@ -3,29 +3,27 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ZoomIn, X } from 'lucide-react';
-import Image from 'next/image';
 
 export default function CinematicLightbox({ src, alt }) {
   const [isOpen, setIsOpen] = useState(false);
-
-  // Prevent background scrolling when lightbox is open
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
+    if (!isOpen) return;
+    const original = document.body.style.overflow;
+    const close = event => { if (event.key === 'Escape') setIsOpen(false); };
+    document.body.style.overflow = 'hidden';
+    document.addEventListener('keydown', close);
     return () => {
-      document.body.style.overflow = 'unset';
+      document.body.style.overflow = original;
+      document.removeEventListener('keydown', close);
     };
-  }, [isOpen]);
+  }, []);
 
   return (
     <>
       {/* 1. The Thumbnail (What sits on the page) */}
       <div 
         className="relative group cursor-pointer overflow-hidden rounded-sm border border-gray-200 dark:border-white/10 shadow-lg dark:shadow-none"
-        onClick={() => setIsOpen(true)}
+        role="button" tabIndex={0} onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setIsOpen(true); } }} onClick={() => setIsOpen(true)}
       >
         <motion.img
           layoutId={`lightbox-${src}`}

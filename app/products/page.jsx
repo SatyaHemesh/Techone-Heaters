@@ -4,7 +4,7 @@ import { Flame, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 
 export const metadata = {
-  title: 'Industrial Heaters & Furnaces | TECHONE HEATERS',
+  title: 'Industrial Heaters & Furnaces',
   description: 'Explore our complete catalog of industrial heating solutions including Band Heaters, Tubular Heaters, and Muffle Furnaces.',
 };
 

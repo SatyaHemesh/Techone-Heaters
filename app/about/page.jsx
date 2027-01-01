@@ -1,16 +1,15 @@
 import SectionHeading from '../../components/ui/SectionHeading';
 import { Shield, Zap, Target, Globe, PenTool, CheckCircle2 } from 'lucide-react';
-import Image from 'next/image';
 
 export const metadata = {
-  title: 'About Us | TECHONE HEATERS',
+  title: 'About Us',
   description: 'Learn about our industrial manufacturing facility, engineering standards, and commitment to thermal excellence.',
 };
 
 export default function AboutPage() {
   const pillars = [
     { icon: <Shield className="w-8 h-8 text-orange-600 dark:text-orange-500" />, title: "Rugged Durability", desc: "Our heaters are designed for shock, vibration, and highly corrosive environments like acid and salt." },
-    { icon: <Zap className="w-8 h-8 text-cyan-600 dark:text-cyan-400" />, title: "Thermal Efficiency", desc: "Engineered to minimize heat loss, with insulated designs that save up to 10% on power consumption." },
+    { icon: <Zap className="w-8 h-8 text-cyan-600 dark:text-cyan-400" />, title: "Thermal Efficiency", desc: "Engineered to minimize heat loss, with insulated designs." },
     { icon: <Target className="w-8 h-8 text-orange-600 dark:text-orange-500" />, title: "Precision Engineering", desc: "Custom designs built to exact tolerances for plastic moulding, packaging, and chemical processing." },
     { icon: <Globe className="w-8 h-8 text-cyan-600 dark:text-cyan-400" />, title: "Export Quality", desc: "Trusted by factories globally, adhering to strict international manufacturing and safety standards." }
   ];
@@ -58,9 +57,9 @@ export default function AboutPage() {
               
               <div className="flex items-start gap-4 sm:gap-6 mb-10">
                 {/* FIX 2: Added shrink-0 so the quote mark never squishes the text */}
-                <span className="text-6xl sm:text-8xl text-orange-600/30 dark:text-orange-500/30 font-serif leading-none mt-2 select-none shrink-0">"</span>
+                <span className="text-6xl sm:text-8xl text-orange-600/30 dark:text-orange-500/30 font-serif leading-none mt-2 select-none shrink-0">“</span>
                 <p className="font-montserrat text-xl sm:text-2xl font-bold text-gray-900 dark:text-gray-100 italic leading-snug">
-                  Our commitment isn't just to manufacture heaters; it is to engineer the reliable thermal infrastructure that keeps our clients' factories running without interruption.
+                  We build heating equipment to keep our customers’ factories running.
                 </p>
               </div>
 

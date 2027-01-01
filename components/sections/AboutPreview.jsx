@@ -6,7 +6,7 @@ import { ShieldCheck, Globe2, Cpu, Wrench } from 'lucide-react';
 export default function AboutPreview() {
   const stats = [
     { icon: <Globe2 className="w-8 h-8 text-cyan-600 dark:text-cyan-400" />, value: "Global", label: "Export Quality" },
-    { icon: <ShieldCheck className="w-8 h-8 text-orange-600 dark:text-orange-500" />, value: "ISO", label: "Certified Safety" },
+    { icon: <ShieldCheck className="w-8 h-8 text-orange-600 dark:text-orange-500" />, value: "2018", label: "Established" },
     { icon: <Wrench className="w-8 h-8 text-cyan-600 dark:text-cyan-400" />, value: "1400°C", label: "Max Temp Capacity" },
     { icon: <Cpu className="w-8 h-8 text-orange-600 dark:text-orange-500" />, value: "Custom", label: "Engineering" },
   ];

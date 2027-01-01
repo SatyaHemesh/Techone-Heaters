@@ -76,3 +76,6 @@
   }
 }
 
+
+:root { --font-montserrat:"Montserrat"; --font-arimo:"Arimo"; --font-great-vibes:"Great Vibes"; }
+body {font-family:"Poppins",sans-serif;}

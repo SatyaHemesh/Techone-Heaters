@@ -90,6 +90,7 @@ export default function Navbar() {
               onClick={() => setIsOpen(!isOpen)} 
               className="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white focus:outline-none p-2 transition-colors"
               aria-label="Toggle menu"
+              aria-expanded={isOpen}
             >
               {isOpen ? <X className="w-7 h-7 text-orange-500" /> : <Menu className="w-7 h-7 text-cyan-600 dark:text-cyan-400" />}
             </button>

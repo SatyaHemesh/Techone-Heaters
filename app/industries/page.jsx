@@ -1,10 +1,9 @@
 import { industries } from '../../data/industries';
 import SectionHeading from '../../components/ui/SectionHeading';
 import { Layers, CheckCircle2 } from 'lucide-react';
-import Testimonials from '../../components/sections/Testimonials';
 
 export const metadata = {
-  title: 'Industries Powered | TECHONE HEATERS',
+  title: 'Industries Powered',
   description: 'Discover how our electrical heaters, ovens, and custom thermocouples support packaging, plastics, chemical processing, and laboratories globally.',
 };
 
@@ -19,7 +18,7 @@ export default function IndustriesPage() {
         />
 
         <div className="space-y-12 mt-16">
-          {industries.map((ind, idx) => (
+          {industries.map((ind) => (
             <div key={ind.id} className="bg-white dark:bg-industrial-900 border border-gray-200 dark:border-white/10 p-8 lg:p-12 flex flex-col lg:flex-row gap-12 relative overflow-hidden group shadow-md dark:shadow-none transition-colors duration-300">
               {/* Corner accent */}
               <div className="absolute top-0 right-0 w-24 h-24 bg-linear-to-bl from-cyan-500/10 dark:from-cyan-500/10 to-transparent pointer-events-none transition-colors duration-300"></div>
@@ -63,7 +62,6 @@ export default function IndustriesPage() {
       
       {/* UPDATED: Added limit={3} so only 3 reviews show, triggering the Read All button! */}
       <div className="mt-24">
-        <Testimonials limit={3} />
       </div>
 
     </main>

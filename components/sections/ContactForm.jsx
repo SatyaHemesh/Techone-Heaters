@@ -1,13 +1,21 @@
 'use client';
 
-import { useState } from 'react';
-import { Send, CheckCircle, Mail, MessageSquare } from 'lucide-react';
+import { siteConfig } from '../../lib/site';
+import { useEffect, useRef } from 'react';
+import { products } from '../../data/products';
+import { Mail, MessageSquare } from 'lucide-react';
 
 export default function ContactForm() {
-  const [submitType, setSubmitType] = useState('');
+  const equipmentRef = useRef(null);
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get('product');
+    const selected = products.find(item => item.id === id);
+    if (selected) equipmentRef.current.value = selected.name;
+  }, []);
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    const submitType = e.nativeEvent.submitter?.value || 'whatsapp';
     
     // Gather all data from the form
     const formData = new FormData(e.target);
@@ -41,19 +49,18 @@ ${name}`;
 
     if (submitType === 'whatsapp') {
       // Direct to WhatsApp API with your specific sales number
-      const whatsappNumber = '9177776501';
+      const whatsappNumber = siteConfig.contact.primary.replace(/\D/g, '');
       const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(formattedMessage)}`;
-      window.open(whatsappUrl, '_blank');
+      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
     } else if (submitType === 'email') {
       // Direct to native Email client
-      const emailAddress = 'satyahemesh2006@gmail.com';
+      const emailAddress = siteConfig.contact.email;
       const subject = `Formal Quotation Request: ${company}`;
       const mailtoUrl = `mailto:${emailAddress}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(formattedMessage)}`;
       window.location.href = mailtoUrl;
     }
     
-    // Reset the form after sending
-    e.target.reset();
+
   };  
 
   return (
@@ -66,30 +73,31 @@ ${name}`;
       <form onSubmit={handleSubmit} className="space-y-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="space-y-2">
-            <label className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-widest transition-colors">Full Name</label>
-            <input required type="text" name="name" className="w-full bg-gray-50 dark:bg-industrial-900 border border-gray-200 dark:border-white/10 px-4 py-3 text-gray-900 dark:text-white focus:outline-none focus:border-cyan-500 transition-colors" placeholder="John Doe" />
+            <label htmlFor="name" className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-widest transition-colors">Full Name</label>
+            <input required type="text" name="name" id="name" className="w-full bg-gray-50 dark:bg-industrial-900 border border-gray-200 dark:border-white/10 px-4 py-3 text-gray-900 dark:text-white focus:outline-none focus:border-cyan-500 transition-colors" placeholder="John Doe" />
           </div>
           <div className="space-y-2">
-            <label className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-widest transition-colors">Company Name</label>
-            <input required type="text" name="company" className="w-full bg-gray-50 dark:bg-industrial-900 border border-gray-200 dark:border-white/10 px-4 py-3 text-gray-900 dark:text-white focus:outline-none focus:border-cyan-500 transition-colors" placeholder="Heavy Industries Ltd." />
+            <label htmlFor="company" className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-widest transition-colors">Company Name</label>
+            <input required type="text" name="company" id="company" className="w-full bg-gray-50 dark:bg-industrial-900 border border-gray-200 dark:border-white/10 px-4 py-3 text-gray-900 dark:text-white focus:outline-none focus:border-cyan-500 transition-colors" placeholder="Heavy Industries Ltd." />
           </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="space-y-2">
-            <label className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-widest transition-colors">Email Address</label>
-            <input required type="email" name="email" className="w-full bg-gray-50 dark:bg-industrial-900 border border-gray-200 dark:border-white/10 px-4 py-3 text-gray-900 dark:text-white focus:outline-none focus:border-cyan-500 transition-colors" placeholder="john@company.com" />
+            <label htmlFor="email" className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-widest transition-colors">Email Address</label>
+            <input required type="email" name="email" id="email" className="w-full bg-gray-50 dark:bg-industrial-900 border border-gray-200 dark:border-white/10 px-4 py-3 text-gray-900 dark:text-white focus:outline-none focus:border-cyan-500 transition-colors" placeholder="john@company.com" />
           </div>
           <div className="space-y-2">
-            <label className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-widest transition-colors">Phone / WhatsApp</label>
-            <input required type="tel" name="phone" className="w-full bg-gray-50 dark:bg-industrial-900 border border-gray-200 dark:border-white/10 px-4 py-3 text-gray-900 dark:text-white focus:outline-none focus:border-cyan-500 transition-colors" placeholder="+91 00000 00000" />
+            <label htmlFor="phone" className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-widest transition-colors">Phone / WhatsApp</label>
+            <input required type="tel" name="phone" id="phone" className="w-full bg-gray-50 dark:bg-industrial-900 border border-gray-200 dark:border-white/10 px-4 py-3 text-gray-900 dark:text-white focus:outline-none focus:border-cyan-500 transition-colors" placeholder="+91 00000 00000" />
           </div>
         </div>
 
         <div className="space-y-2">
-          <label className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-widest transition-colors">Equipment Type / Application</label>
-          <select name="equipment_type" className="w-full bg-gray-50 dark:bg-industrial-900 border border-gray-200 dark:border-white/10 px-4 py-3 text-gray-900 dark:text-white focus:outline-none focus:border-cyan-500 transition-colors appearance-none">
+          <label htmlFor="equipment_type" className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-widest transition-colors">Equipment Type / Application</label>
+          <select ref={equipmentRef} name="equipment_type" id="equipment_type" className="w-full bg-gray-50 dark:bg-industrial-900 border border-gray-200 dark:border-white/10 px-4 py-3 text-gray-900 dark:text-white focus:outline-none focus:border-cyan-500 transition-colors appearance-none">
             <option value="Not Specified">Select Equipment Type...</option>
+            {products.map(item => <option key={item.id}>{item.name}</option>)}
             <option value="Band / Strip Heaters">Band / Strip Heaters</option>
             <option value="Immersion / Tubular Heaters">Immersion / Tubular Heaters</option>
             <option value="Industrial Ovens & Furnaces">Industrial Ovens & Furnaces</option>
@@ -99,16 +107,16 @@ ${name}`;
         </div>
 
         <div className="space-y-2">
-          <label className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-widest transition-colors">Technical Specifications / Message</label>
-          <textarea required name="message" rows="4" className="w-full bg-gray-50 dark:bg-industrial-900 border border-gray-200 dark:border-white/10 px-4 py-3 text-gray-900 dark:text-white focus:outline-none focus:border-cyan-500 transition-colors resize-none" placeholder="Please include required wattage, dimensions, maximum temperature, and target applications..."></textarea>
+          <label htmlFor="message" className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-widest transition-colors">Technical Specifications / Message</label>
+          <textarea required name="message" id="message" rows="4" className="w-full bg-gray-50 dark:bg-industrial-900 border border-gray-200 dark:border-white/10 px-4 py-3 text-gray-900 dark:text-white focus:outline-none focus:border-cyan-500 transition-colors resize-none" placeholder="Please include required wattage, dimensions, maximum temperature, and target applications..."></textarea>
         </div>
 
-        {/* Dual Action Buttons */}
+        <p className="text-sm">Choose an app, then press Send there. If it does not open, email {siteConfig.contact.email} directly.</p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
           
           <button 
             type="submit" 
-            onClick={() => setSubmitType('whatsapp')}
+            value="whatsapp"
             className="w-full group relative flex items-center justify-center gap-2 px-6 py-4 font-bold text-green-700 dark:text-green-400 hover:text-white uppercase tracking-wider bg-green-50 dark:bg-green-900/10 border border-green-200 dark:border-green-900/50 hover:bg-green-600 dark:hover:bg-green-600 hover:border-green-500 transition-all duration-300"
           >
             <MessageSquare className="w-4 h-4" /> 
@@ -117,7 +125,7 @@ ${name}`;
 
           <button 
             type="submit" 
-            onClick={() => setSubmitType('email')}
+            value="email"
             className="w-full group relative flex items-center justify-center gap-2 px-6 py-4 font-bold text-gray-700 dark:text-white hover:text-white uppercase tracking-wider bg-gray-100 dark:bg-white/5 border border-gray-300 dark:border-white/20 hover:bg-orange-600 dark:hover:bg-orange-600 hover:border-orange-500 transition-all duration-300"
           >
             <Mail className="w-4 h-4" /> 
