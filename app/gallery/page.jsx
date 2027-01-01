@@ -19,7 +19,7 @@ export default function ShowcaseGallery() {
       document.body.style.overflow = original;
       document.removeEventListener('keydown', close);
     };
-  }, []);
+  }, [isOpen]);
 
 
   

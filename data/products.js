@@ -29,8 +29,8 @@ export const products = [
     name: "Mica Band Heaters",
     category: "Heaters",
     image: "/images/products/mica-band-heater.png",
-    description: "Flexible, inexpensive, and reliable heaters that can be insulated to save power up to 10%. Very simple to fit with integral clamping arrangements.",
-    features: ["Up to 10% power savings", "Flexible and reliable", "Round, flat, or box section options"],
+    description: "Flexible, inexpensive, and reliable heaters with optional insulation. Very simple to fit with integral clamping arrangements.",
+    features: ["Optional insulation", "Flexible and reliable", "Round, flat, or box section options"],
   },
   {
     id: "mica-strip-heaters",
@@ -45,8 +45,8 @@ export const products = [
     name: "Titanium Heaters",
     category: "Heaters",
     image: "/images/products/titanium-heater.png",
-    description: "Designed to work exceptionally well in highly reactive and corrosive environments like acids, chemicals, and salt.",
-    features: ["Corrosion-resistant", "Acid & chemical safe", "Titanium construction"],
+    description: "Designed for selected corrosive environments. Specify the fluid, concentration and operating temperature for a compatibility review.",
+    features: ["Corrosion-resistant", "Confirm fluid compatibility", "Titanium construction"],
   },
   {
     id: "cartridge-heaters",
@@ -77,8 +77,8 @@ export const products = [
     name: "Muffle Furnaces",
     category: "Furnaces",
     image: "/images/products/muffle-furnace.png",
-    description: "Available with temperatures from 0 to 1400 degrees for laboratory and industrial purposes. Thermoinsulation materials keep the outside body temperature within 10-12 degrees.",
-    features: ["Up to 1400 degrees", "Advanced thermoinsulation", "Safe outer body temperature"],
+    description: "Insulated furnaces for laboratory and industrial applications. Confirm operating limits and installation requirements for the selected model.",
+    features: ["Up to 1400 degrees", "Advanced thermoinsulation", "Insulated enclosure"],
   },
   {
     id: "thermocouples-and-sensors",

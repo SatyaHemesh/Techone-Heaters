@@ -16,7 +16,7 @@ export default function CinematicLightbox({ src, alt }) {
       document.body.style.overflow = original;
       document.removeEventListener('keydown', close);
     };
-  }, []);
+  }, [isOpen]);
 
   return (
     <>
