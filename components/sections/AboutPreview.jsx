@@ -21,7 +21,7 @@ export default function AboutPreview() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           
           {/* Left Column: Text */}
-          <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }}>
+          <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 1.24 }}>
             <div className="flex items-center gap-3 mb-4">
               <div className="h-0.5 w-8 bg-orange-500"></div>
               {/* UPDATED: font-arimo and tracking-[0.15em] applied */}
@@ -39,7 +39,7 @@ export default function AboutPreview() {
           </motion.div>
 
           {/* Right Column: Stats Grid */}
-          <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }} className="grid grid-cols-2 gap-6">
+          <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 1.24 }} className="grid grid-cols-2 gap-6">
             {stats.map((stat, idx) => (
               <div key={idx} className="bg-gray-50 dark:bg-industrial-800 border border-gray-200 dark:border-white/10 p-8 flex flex-col items-center justify-center text-center group hover:border-cyan-500/50 dark:hover:border-cyan-500/50 transition-all duration-300 shadow-sm hover:shadow-md dark:shadow-none">
                 <div className="mb-4 group-hover:-translate-y-2 transition-transform duration-300">

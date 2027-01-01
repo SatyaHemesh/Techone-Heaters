@@ -3,13 +3,15 @@
 
 /* 1. Tailwind v4 Configuration */
 @theme {
+  --animate-pulse: pulse 4s ease-in-out infinite;
+  --default-transition-duration: 350ms;
   --color-industrial-900: #05080c;
   --color-industrial-800: #0a0f16;
   --color-industrial-700: #0f141d;
   
   /* Custom Animations */
-  --animate-spin-slow: spin 4s linear infinite;
-  --animate-pulse-slow: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-spin-slow: spin 9s linear infinite;
+  --animate-pulse-slow: pulse 5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
 /* 2. Base Styles */
@@ -79,3 +81,24 @@
 
 :root { --font-montserrat:"Montserrat"; --font-arimo:"Arimo"; --font-great-vibes:"Great Vibes"; }
 body {font-family:"Poppins",sans-serif;}
+
+nav a[aria-current="page"] {
+  text-decoration: underline 2px #f97316;
+  text-underline-offset: 6px;
+}
+@keyframes hero-arrival {
+  from { transform: translateY(12px); }
+  to { transform: translateY(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-content > * { animation: hero-arrival 1.25s ease-out; }
+  .duration-300 { transition-duration: 480ms; }
+  .duration-500 { transition-duration: 750ms; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition-duration: 0s !important;
+  }
+}

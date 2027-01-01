@@ -50,7 +50,7 @@ export default function IndustriesGrid() {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: idx * 0.1 }}
+              transition={{ duration: 0.78, delay: (idx % 3) * 0.09 }}
               className="group relative bg-white dark:bg-industrial-700 border border-gray-200 dark:border-white/10 p-10 flex flex-col sm:flex-row gap-8 items-start hover:border-orange-500/50 dark:hover:border-orange-500/50 transition-colors duration-500 shadow-xl dark:shadow-2xl overflow-hidden"
             >
               {/* Decorative Blueprint Background - Light/Dark support */}

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image'; 
 import { motion, AnimatePresence } from 'framer-motion';
@@ -10,13 +11,14 @@ import ThemeToggle from '../ui/ThemeToggle';
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
-  // UPDATED: Added "Product Gallery" to the navigation array
+  const current = usePathname().replace(/\/$/, '') || '/';
   const navLinks = [
     { name: 'Home', path: '/' },
     { name: 'About Us', path: '/about' },
     { name: 'Products', path: '/products' },
     { name: 'Product Gallery', path: '/gallery' },
     { name: 'Industries', path: '/industries' },
+    { name: 'Reviews', path: '/reviews' },
   ];
 
   return (
@@ -32,7 +34,7 @@ export default function Navbar() {
               {/* UPDATED: Removed 'fill', changed w-12 h-12 to auto-width sizing to match Navbar and fix warnings */}
               <div className="relative transition-transform duration-300 group-hover:scale-105 flex items-center">
                 <Image 
-                  src="/images/logo.png" 
+                  src="/images/brand.webp" fetchPriority="high" loading="eager" 
                   alt="Techone Heaters Logo" 
                   width={80}
                   height={80}
@@ -54,11 +56,11 @@ export default function Navbar() {
           </div>
 
           {/* Desktop Menu (Hidden on Mobile) */}
-          <div className="hidden lg:flex items-center space-x-6 xl:space-x-8">
+          <div className="hidden xl:flex items-center space-x-4 2xl:space-x-6">
             {navLinks.map((link) => (
               <Link 
                 key={link.name} 
-                href={link.path} 
+                href={link.path} aria-current={current === link.path ? 'page' : undefined} 
                 className="text-gray-600 dark:text-gray-300 hover:text-cyan-600 dark:hover:text-cyan-400 font-semibold tracking-wide uppercase text-xs xl:text-sm transition-colors whitespace-nowrap"
               >
                 {link.name}
@@ -67,7 +69,7 @@ export default function Navbar() {
             
             <div className="flex items-center gap-4 xl:gap-6 border-l border-gray-200 dark:border-white/10 pl-4 xl:pl-6 transition-colors">
               <ThemeToggle />
-              <div className="hidden xl:block text-right">
+              <div className="hidden 2xl:block text-right">
                 <div className="text-[10px] text-gray-500 dark:text-gray-400 tracking-wider">DIRECT SALES</div>
                 <a href="tel:+919177776501" className="block text-gray-900 dark:text-white font-bold text-sm transition-colors hover:text-orange-500 dark:hover:text-orange-500">
                   9177776501
@@ -84,7 +86,7 @@ export default function Navbar() {
           </div>
 
           {/* Mobile Hamburger Button */}
-          <div className="lg:hidden flex items-center gap-4">
+          <div className="xl:hidden flex items-center gap-4">
             <ThemeToggle />
             <button 
               onClick={() => setIsOpen(!isOpen)} 
@@ -105,14 +107,14 @@ export default function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="lg:hidden bg-gray-50 dark:bg-industrial-900 border-b border-gray-200 dark:border-white/10 overflow-hidden"
+            transition={{ duration: 0.45, ease: "easeInOut" }}
+            className="xl:hidden max-h-[calc(100dvh-5rem)] overflow-y-auto! bg-gray-50 dark:bg-industrial-900 border-b border-gray-200 dark:border-white/10 overflow-hidden"
           >
             <div className="px-4 pt-2 pb-6 space-y-2 flex flex-col">
               {navLinks.map((link) => (
                 <Link
                   key={link.name}
-                  href={link.path}
+                  href={link.path} aria-current={current === link.path ? 'page' : undefined}
                   onClick={() => setIsOpen(false)}
                   className="block px-4 py-4 text-sm font-bold text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-200 dark:hover:bg-industrial-800 border-b border-gray-200 dark:border-white/5 uppercase tracking-wider transition-colors"
                 >

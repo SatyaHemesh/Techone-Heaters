@@ -15,7 +15,7 @@ export default function Footer() {
             <Link href="/" className="flex items-center gap-3 mb-6 group w-max">
               <div className="relative transition-transform duration-300 group-hover:scale-105 flex items-center">
                 <Image 
-                  src="/images/logo.png" 
+                  src="/images/brand.webp" 
                   alt={`${siteConfig.company.tradeName} Logo`} 
                   width={100}
                   height={100}
@@ -35,7 +35,9 @@ export default function Footer() {
             <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed transition-colors mb-4">
               Reliable Manufacturers, Exporters and Suppliers of Electrical Heaters, Heating Elements, Industrial Ovens, Furnaces, Thermocouples and Sensors.
             </p>
-            {/* Added GSTIN for credibility */}
+            <Link href="/reviews/" className="flex w-fit items-center mb-4 rounded-sm border border-orange-600 px-4 py-2 text-sm font-semibold text-orange-700 dark:text-orange-400 hover:bg-orange-600 hover:text-white dark:hover:text-white transition-colors">
+              Leave a Review
+            </Link>
             <div className="inline-block bg-white dark:bg-industrial-800 border border-gray-200 dark:border-white/10 px-3 py-1.5 rounded-sm">
               <p className="text-xs text-gray-500 dark:text-gray-400 font-mono">
                 <span className="font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider">GSTIN:</span> {siteConfig.company.gstin}

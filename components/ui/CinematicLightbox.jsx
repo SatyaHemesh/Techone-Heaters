@@ -48,7 +48,7 @@ export default function CinematicLightbox({ src, alt }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
+            transition={{ duration: 0.46 }}
             className="fixed inset-0 z-100 flex items-center justify-center bg-white/90 dark:bg-black/90 backdrop-blur-md p-4 sm:p-8"
             onClick={() => setIsOpen(false)}
           >

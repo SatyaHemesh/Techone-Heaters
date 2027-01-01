@@ -1,6 +1,3 @@
-'use client';
-
-import { motion } from 'framer-motion';
 import { ArrowRight, Settings } from 'lucide-react';
 import Link from 'next/link';
 
@@ -21,24 +18,18 @@ export default function HeroSection() {
       </div>
 
      {/* Main Content Container - Changed z-10 to z-20 so it sits ABOVE the bottom fade! */}
-      <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center">
+      <div className="hero-content relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center">
         
         {/* Small animated badge - Pushed downwards with mt-16 md:mt-24 */}
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
+        <div
           className="mt-16 md:mt-24 flex items-center space-x-2 bg-gray-200/50 dark:bg-white/5 border border-gray-300 dark:border-white/10 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full backdrop-blur-md mb-6 sm:mb-8 transition-colors duration-300"
         >
           <Settings className="w-3 h-3 sm:w-4 sm:h-4 text-cyan-600 dark:text-cyan-400 animate-spin-slow shrink-0" />
           <span className="text-[10px] sm:text-sm font-bold tracking-widest text-gray-700 dark:text-gray-300 uppercase">Export-Quality Thermal Engineering</span>
-        </motion.div>
+        </div>
 
         {/* Main Headline */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
+        <div
         >
           {/* UPDATED: Changed to use the utility class 'font-montserrat' */}
           <h1 className="font-montserrat text-4xl sm:text-5xl md:text-7xl font-extrabold text-gray-900 dark:text-white tracking-tight uppercase leading-tight drop-shadow-2xl transition-colors duration-300">
@@ -47,23 +38,17 @@ export default function HeroSection() {
               Engineered for Maximum Performance
             </span>
           </h1>
-        </motion.div>
+        </div>
 
         {/* Sub-headline */}
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 0.6 }}
+        <p
           className="mt-6 text-sm sm:text-base md:text-xl text-gray-600 dark:text-gray-400 max-w-3xl leading-relaxed px-2 sm:px-0 transition-colors duration-300"
         >
           Reliable Manufacturers, Exporters & Suppliers of Industrial Heating Systems, Ovens, Furnaces, Thermocouples, and Thermal Components. Trusted by factories worldwide.
-        </motion.p>
+        </p>
 
         {/* Call to Action Buttons */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.8 }}
+        <div
           className="mt-8 sm:mt-10 flex flex-col sm:flex-row gap-4 sm:gap-6 w-full sm:w-auto px-4 sm:px-0"
         >
           {/* Primary CTA (Explore Products) */}
@@ -81,7 +66,7 @@ export default function HeroSection() {
           <Link href="/contact" className="font-montserrat relative group flex items-center justify-center w-full sm:w-auto px-6 py-4 sm:px-8 font-bold text-white uppercase tracking-wider bg-linear-to-r from-orange-600 to-red-600 shadow-[0_0_20px_rgba(234,88,12,0.3)] dark:shadow-[0_0_20px_rgba(234,88,12,0.4)] transition-all duration-300 hover:shadow-[0_0_30px_rgba(234,88,12,0.5)] dark:hover:shadow-[0_0_30px_rgba(234,88,12,0.8)] hover:scale-[1.02]">
             <span className="relative text-sm sm:text-base">Request Quotation</span>
           </Link>
-        </motion.div>
+        </div>
 
       </div>
 

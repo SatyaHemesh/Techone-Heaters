@@ -157,7 +157,7 @@ export default function ShowcaseGallery() {
             initial={{ opacity: 0, scale: 1.05 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
-            transition={{ duration: 0.4, ease: "easeInOut" }}
+            transition={{ duration: 0.62, ease: "easeInOut" }}
             className="absolute inset-0 z-10 flex flex-col items-center justify-center p-8"
           >
             <div className="relative w-full flex-1 min-h-0 mb-4 flex items-center justify-center">
@@ -254,7 +254,7 @@ export default function ShowcaseGallery() {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              transition={{ delay: 0.1 }}
+              transition={{ duration: 0.55 }}
               className="relative w-full max-w-6xl h-[80vh]"
               onClick={(e) => e.stopPropagation()} 
             >

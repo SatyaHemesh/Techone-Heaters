@@ -17,7 +17,7 @@ export default function ProductShowcase() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {products.map((product, index) => (
-            <motion.div key={product.id} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: index * 0.1 }}
+            <motion.div key={product.id} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.78, delay: (index % 3) * 0.09 }}
               className="group relative bg-white dark:bg-industrial-700 border border-gray-200 dark:border-white/10 p-8 flex flex-col h-full overflow-hidden hover:border-orange-500/50 dark:hover:border-orange-500/50 transition-colors duration-500 shadow-sm hover:shadow-xl dark:shadow-none"
             >
               <div className="absolute inset-0 bg-linear-to-b from-orange-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>

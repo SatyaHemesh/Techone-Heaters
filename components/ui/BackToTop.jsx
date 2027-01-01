@@ -46,7 +46,7 @@ export default function BackToTop() {
           initial={{ opacity: 0, y: 40, scale: 0.5 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 40, scale: 0.5 }}
-          transition={{ duration: 0.4, ease: "easeOut" }}
+          transition={{ duration: 0.62, ease: "easeOut" }}
           className="fixed bottom-6 right-6 sm:bottom-10 sm:right-10 z-50 flex flex-col items-center gap-2"
         >
           <motion.span 

@@ -20,7 +20,7 @@ import '@fontsource/arimo/latin-700.css';
 import '@fontsource/great-vibes/latin-400.css';
 // Advanced SEO Metadata Injection
 export const metadata = {
-  icons: { icon: "/images/logo.png" },
+  icons: { icon: "/images/brand.webp" },
   title: {
     default: 'TECHONE HEATERS | Premium Industrial Heating Solutions',
     template: '%s | TECHONE HEATERS',

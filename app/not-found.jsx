@@ -24,7 +24,7 @@ export default function NotFound() {
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.93 }}
           className="flex justify-center mb-6"
         >
           <div className="w-16 h-16 bg-red-100 dark:bg-red-900/20 rounded-full flex items-center justify-center border border-red-200 dark:border-red-900/50">
@@ -36,7 +36,7 @@ export default function NotFound() {
         <motion.h1 
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.1 }}
+          transition={{ duration: 1.24, delay: 0.1 }}
           className="font-['var(--font-montserrat)'] text-8xl sm:text-9xl font-extrabold text-transparent bg-clip-text bg-linear-to-b from-gray-900 to-gray-400 dark:from-white dark:to-gray-600 tracking-tighter mb-4"
         >
           404
@@ -46,7 +46,7 @@ export default function NotFound() {
         <motion.h2
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
+          transition={{ duration: 0.93, delay: 0.3 }}
           className="font-['var(--font-montserrat)'] text-xl sm:text-2xl font-bold text-gray-900 dark:text-white uppercase tracking-widest mb-4 transition-colors"
         >
           System Error / Page Not Found
@@ -56,7 +56,7 @@ export default function NotFound() {
         <motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
+          transition={{ duration: 0.93, delay: 0.4 }}
           className="text-sm sm:text-base text-gray-600 dark:text-gray-400 mb-10 leading-relaxed transition-colors"
         >
           The requested engineering schematic or product specification could not be located. The link may be broken, or the file has been re-routed in our system.
@@ -66,7 +66,7 @@ export default function NotFound() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.5 }}
+          transition={{ duration: 0.93, delay: 0.5 }}
           className="flex flex-col sm:flex-row items-center justify-center gap-4"
         >
           <Link 

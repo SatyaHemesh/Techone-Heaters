@@ -1,7 +1,12 @@
+import sharp from 'sharp';
 import { jsPDF } from 'jspdf';
 import { products } from '../data/products.js';
 import { siteConfig } from '../lib/site.js';
 import { mkdirSync, existsSync } from 'node:fs';
+
+// Only resize the shared header, footer and tab logo.
+await sharp('public/images/logo.png').resize(192, 192, {fit: 'inside', withoutEnlargement: true})
+  .webp({quality: 90}).toFile('public/images/brand.webp');
 
 mkdirSync('public/catalogs', {recursive:true});
 for (const item of products) {
