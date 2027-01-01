@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image'; 
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, PhoneCall } from 'lucide-react';
+import { Menu, X, PhoneCall, Star } from 'lucide-react';
 import ThemeToggle from '../ui/ThemeToggle';
 
 export default function Navbar() {
@@ -63,7 +63,7 @@ export default function Navbar() {
                 href={link.path} aria-current={current === link.path ? 'page' : undefined} 
                 className="text-gray-600 dark:text-gray-300 hover:text-cyan-600 dark:hover:text-cyan-400 font-semibold tracking-wide uppercase text-xs xl:text-sm transition-colors whitespace-nowrap"
               >
-                {link.name}
+                {link.path === '/reviews' && <Star size={15} aria-hidden="true" className="inline-block mr-1.5 mb-1 fill-orange-500 text-orange-500" />}{link.name}
               </Link>
             ))}
             
@@ -118,7 +118,7 @@ export default function Navbar() {
                   onClick={() => setIsOpen(false)}
                   className="block px-4 py-4 text-sm font-bold text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-200 dark:hover:bg-industrial-800 border-b border-gray-200 dark:border-white/5 uppercase tracking-wider transition-colors"
                 >
-                  {link.name}
+                  {link.path === '/reviews' && <Star size={15} aria-hidden="true" className="inline-block mr-1.5 mb-1 fill-orange-500 text-orange-500" />}{link.name}
                 </Link>
               ))}
               

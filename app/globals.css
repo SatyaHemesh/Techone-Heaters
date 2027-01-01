@@ -102,3 +102,4 @@ nav a[aria-current="page"] {
     transition-duration: 0s !important;
   }
 }
+body:has(dialog[open]) { overflow: hidden; }

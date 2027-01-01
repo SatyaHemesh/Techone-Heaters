@@ -1,7 +1,8 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Flame, ArrowRight } from 'lucide-react';
+import Image from 'next/image';
+import { ArrowRight } from 'lucide-react';
 import { products } from '../../data/products';
 import SectionHeading from '../ui/SectionHeading';
 
@@ -25,10 +26,10 @@ export default function ProductShowcase() {
 
               {/* Content */}
               <div className="relative z-10 grow">
-                <div className="w-12 h-12 bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-sm flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500">
-                  <Flame className="w-6 h-6 text-orange-600 dark:text-orange-500 group-hover:text-red-500 transition-colors" />
-                </div>
-                
+              <a href={`/products/${product.id}/`} aria-label={`View ${product.name}`} className="relative mb-5 block aspect-[5/3] overflow-hidden rounded-sm bg-white border border-gray-200">
+                <Image src={`/images/views/${product.id}.webp`} alt={`${product.name} illustration`} fill loading="lazy" className="object-contain transition-transform duration-500 hover:scale-105" />
+              </a>
+              <span className="block mb-2 text-xs uppercase tracking-widest text-cyan-700 dark:text-cyan-400 font-semibold">{product.category}</span>
                 <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-3 tracking-wide transition-colors duration-300">{product.name}</h3>
                 <p className="text-sm text-gray-600 dark:text-gray-400 mb-6 leading-relaxed line-clamp-3 transition-colors duration-300">
                   {product.description}

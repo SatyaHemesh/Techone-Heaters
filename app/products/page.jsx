@@ -1,6 +1,7 @@
 import { products } from '../../data/products';
 import SectionHeading from '../../components/ui/SectionHeading';
-import { Flame, ArrowRight } from 'lucide-react';
+import Image from 'next/image';
+import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 
 export const metadata = {
@@ -22,16 +23,10 @@ export default function ProductsPage() {
           {products.map((product) => (
             <div key={product.id} className="group relative bg-white dark:bg-industrial-700 border border-gray-200 dark:border-white/10 p-8 flex flex-col h-full hover:border-cyan-500/50 dark:hover:border-cyan-500/50 transition-colors duration-500 shadow-sm hover:shadow-xl dark:shadow-2xl">
               
-              {/* Card Header */}
-              <div className="flex items-center justify-between mb-6 border-b border-gray-100 dark:border-white/10 pb-4 transition-colors duration-300">
-                <div className="w-12 h-12 bg-gray-50 dark:bg-industrial-900 border border-gray-200 dark:border-white/5 flex items-center justify-center group-hover:bg-cyan-500/10 transition-colors duration-300 rounded-sm">
-                  <Flame className="w-6 h-6 text-cyan-600 dark:text-cyan-500" />
-                </div>
-                <span className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-widest bg-gray-100 dark:bg-white/5 px-3 py-1 rounded-sm transition-colors duration-300">
-                  {product.category}
-                </span>
-              </div>
-              
+              <a href={`/products/${product.id}/`} aria-label={`View ${product.name}`} className="relative mb-5 block aspect-[5/3] overflow-hidden rounded-sm bg-white border border-gray-200">
+                <Image src={`/images/views/${product.id}.webp`} alt={`${product.name} illustration`} fill loading="lazy" className="object-contain transition-transform duration-500 hover:scale-105" />
+              </a>
+              <span className="block mb-2 text-xs uppercase tracking-widest text-cyan-700 dark:text-cyan-400 font-semibold">{product.category}</span>
               {/* Content */}
               <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-3 tracking-wide transition-colors duration-300">{product.name}</h3>
               <p className="text-sm text-gray-600 dark:text-gray-400 mb-8 leading-relaxed grow transition-colors duration-300">

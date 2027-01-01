@@ -1,11 +1,31 @@
 'use client';
 
+import { usePathname } from 'next/navigation';
+import { MessageSquareText, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { siteConfig } from '../../lib/site';
 
 export default function Footer() {
+  const pathname = usePathname();
   return (
+    <>
+    {!/^\/reviews\/?$/.test(pathname) && (
+      <section aria-label="Customer feedback" className="border-t border-orange-500/30 bg-orange-50 dark:bg-[#201912]">
+        <div className="mx-auto max-w-7xl px-5 lg:px-8 py-9 flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div className="flex flex-col sm:flex-row gap-4 items-center text-center sm:text-left">
+            <MessageSquareText aria-hidden="true" className="text-orange-600 dark:text-orange-400 shrink-0" size={36} />
+            <div>
+              <h2 className="font-montserrat text-xl lg:text-2xl font-bold text-gray-900 dark:text-white">How was your experience with Techone?</h2>
+              <p className="mt-1 text-sm text-gray-700 dark:text-gray-300">Share your feedback privately with our team on WhatsApp.</p>
+            </div>
+          </div>
+          <Link href="/reviews/#review-form" className="flex w-full justify-center sm:w-auto items-center gap-3 rounded-sm bg-orange-700 hover:bg-orange-800 px-6 py-4 text-white font-semibold whitespace-nowrap transition-colors">
+            Leave a Review <ArrowRight size={18} aria-hidden="true" />
+          </Link>
+        </div>
+      </section>
+    )}
     <footer className="bg-gray-100 dark:bg-industrial-900 border-t border-gray-200 dark:border-white/10 pt-16 pb-8 transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
@@ -35,14 +55,6 @@ export default function Footer() {
             <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed transition-colors mb-4">
               Reliable Manufacturers, Exporters and Suppliers of Electrical Heaters, Heating Elements, Industrial Ovens, Furnaces, Thermocouples and Sensors.
             </p>
-            <Link href="/reviews/" className="flex w-fit items-center mb-4 rounded-sm border border-orange-600 px-4 py-2 text-sm font-semibold text-orange-700 dark:text-orange-400 hover:bg-orange-600 hover:text-white dark:hover:text-white transition-colors">
-              Leave a Review
-            </Link>
-            <div className="inline-block bg-white dark:bg-industrial-800 border border-gray-200 dark:border-white/10 px-3 py-1.5 rounded-sm">
-              <p className="text-xs text-gray-500 dark:text-gray-400 font-mono">
-                <span className="font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider">GSTIN:</span> {siteConfig.company.gstin}
-              </p>
-            </div>
           </div>
 
           {/* Quick Links (Equipment) */}
@@ -59,7 +71,7 @@ export default function Footer() {
           {/* Contact Col */}
           <div className="lg:col-span-2">
             <h4 className="font-arimo text-gray-900 dark:text-white font-bold uppercase tracking-[0.15em] mb-6 transition-colors">Manufacturing Unit & Office</h4>
-            <div className="bg-white dark:bg-industrial-800 border border-gray-200 dark:border-white/10 p-5 sm:p-6 grid grid-cols-2 gap-4 shadow-sm dark:shadow-none transition-colors duration-300">
+            <div className="bg-white dark:bg-industrial-800 border border-gray-200 dark:border-white/10 p-5 sm:p-6 grid sm:grid-cols-2 gap-4 shadow-sm dark:shadow-none transition-colors duration-300">
               
               <div className="flex flex-col pr-2">
                 <p className="font-arimo text-[10px] sm:text-xs text-gray-500 dark:text-gray-400 mb-2 font-bold uppercase tracking-[0.15em] transition-colors">Address</p>
@@ -68,7 +80,7 @@ export default function Footer() {
                 </p>
               </div>
 
-              <div className="flex flex-col border-l border-gray-200 dark:border-white/10 pl-4">
+              <div className="flex flex-col sm:border-l border-gray-200 dark:border-white/10 sm:pl-4">
                 <p className="font-arimo text-[10px] sm:text-xs text-gray-500 dark:text-gray-400 mb-2 font-bold uppercase tracking-[0.15em] transition-colors">Contact</p>
                 
                 {/* UPDATED: Calling primary and secondary variables from siteConfig */}
@@ -83,7 +95,10 @@ export default function Footer() {
                   {siteConfig.contact.email}
                 </a>
               </div>
-
+              <div className="sm:col-span-2 flex items-center gap-4 border-t border-gray-200 dark:border-white/10 pt-4">
+                <span className="text-xs uppercase font-bold tracking-widest text-gray-600 dark:text-gray-400">GSTIN</span>
+                <span className="font-mono text-sm tracking-wide text-gray-900 dark:text-gray-200 select-all">{siteConfig.company.gstin}</span>
+              </div>
             </div>
           </div>
         </div>
@@ -95,5 +110,6 @@ export default function Footer() {
         </div>
       </div>
     </footer>
+    </>
   );
 }
