@@ -17,7 +17,7 @@ export default function Footer() {
             <MessageSquareText aria-hidden="true" className="text-orange-600 dark:text-orange-400 shrink-0" size={36} />
             <div>
               <h2 className="font-montserrat text-xl lg:text-2xl font-bold text-gray-900 dark:text-white">How was your experience with Techone?</h2>
-              <p className="mt-1 text-sm text-gray-700 dark:text-gray-300">Share your feedback privately with our team on WhatsApp.</p>
+              <p className="mt-1 text-sm text-gray-700 dark:text-gray-300">Share your feedback privately with our team.</p>
             </div>
           </div>
           <Link href="/reviews/#review-form" className="flex w-full justify-center sm:w-auto items-center gap-3 rounded-sm bg-orange-700 hover:bg-orange-800 px-6 py-4 text-white font-semibold whitespace-nowrap transition-colors">

@@ -15,7 +15,7 @@ export default function ReviewsPage() {
         </h1>
         <div className="w-24 h-1 bg-cyan-500 mx-auto mb-6"></div>
         <p className="max-w-2xl mx-auto text-gray-600 dark:text-gray-400 transition-colors">
-          Share your experience privately with our team on WhatsApp.
+          Your feedback is private and will not appear on the website.
         </p>
       </div>
 
