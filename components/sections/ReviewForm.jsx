@@ -3,12 +3,13 @@
 import { useState, useRef } from 'react';
 import { Star, Send, CircleCheck } from 'lucide-react';
 import { categories } from '../../data/products';
+import { siteConfig } from '../../lib/site';
 import { submitReview } from '../../lib/review-delivery';
 
 const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY?.trim();
 const input = 'mt-2 w-full rounded-md border border-slate-300 bg-white px-4 py-3 text-base font-normal dark:border-white/20 dark:bg-industrial-900 focus:outline-2 focus:outline-orange-500';
 const messages = {
-  preview: 'Preview complete. Your feedback stayed on this page. Nothing was sent.',
+  preview: 'Select Send in your email app to finish. If it did not open, email techoneheaters@gmail.com.',
   limited: 'Too many requests. Please wait before trying again.',
   denied: 'The review service denied this request. Please contact Techone Heaters.',
   rejected: 'The review service could not accept the form. Your entries are still here.',
@@ -32,6 +33,10 @@ export default function ReviewForm() {
     setStatus('sending');
     const result = await submitReview(fields, accessKey);
     busy.current = false;
+    if (result === 'preview') {
+      const body = [fields.name, fields.company, fields.product, rating + '/5', fields.review].filter(Boolean).join('\n');
+      window.location.href = 'mailto:' + siteConfig.contact.email + '?subject=Customer%20review&body=' + encodeURIComponent(body);
+    }
     setStatus(result);
     if (result === 'accepted') {
       form.reset();
@@ -46,7 +51,7 @@ export default function ReviewForm() {
         <p className="mb-6 text-sm leading-relaxed text-slate-600 dark:text-slate-300">Help us improve by sharing your experience with Techone Heaters.</p>
         {!accessKey && (
           <p className="mb-6 text-sm text-slate-600 dark:text-slate-300">
-            Preview mode · Delivery is off. Use sample details to try the form.
+            Your review will open in your email app. Select Send there to share it with us.
           </p>
         )}
         {status === 'accepted' ? (
@@ -89,7 +94,7 @@ export default function ReviewForm() {
               </label>
               <input hidden name="website" autoComplete="off" tabIndex={-1} />
               <button type="submit" className="flex w-full items-center justify-center gap-3 rounded-md bg-orange-700 hover:bg-orange-800 text-white font-semibold py-4 disabled:opacity-60">
-                {status === 'sending' ? 'Submitting…' : 'Submit Review'} <Send size={18} />
+                {status === 'sending' ? 'Submitting…' : accessKey ? 'Submit Review' : 'Open Email App'} <Send size={18} />
               </button>
             </fieldset>
             <p role="status" className="mt-3 text-sm font-medium">{messages[status]}</p>
