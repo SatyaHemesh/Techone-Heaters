@@ -34,8 +34,22 @@ export default function ReviewForm() {
     const result = await submitReview(fields, accessKey);
     busy.current = false;
     if (result === 'preview') {
-      const body = [fields.name, fields.company, fields.product, rating + '/5', fields.review].filter(Boolean).join('\n');
-      window.location.href = 'mailto:' + siteConfig.contact.email + '?subject=Customer%20review&body=' + encodeURIComponent(body);
+      const subject = `Customer review | ${fields.product} | ${rating}/5`;
+      const body = [
+        'Dear Techone Heaters Team,',
+        '',
+        `Product or service: ${fields.product}`,
+        `Rating: ${rating} out of 5`,
+        '',
+        'My feedback',
+        fields.review.trim().replace(/\r?\n/g, '\r\n'),
+        '',
+        'Best regards,',
+        fields.name.trim(),
+        ...(fields.company.trim() ? [fields.company.trim()] : []),
+      ].join('\r\n');
+      window.location.href = 'mailto:' + siteConfig.contact.email +
+        '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
     }
     setStatus(result);
     if (result === 'accepted') {
