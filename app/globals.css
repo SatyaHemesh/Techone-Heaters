@@ -103,3 +103,8 @@ nav a[aria-current="page"] {
   }
 }
 body:has(dialog[open]) { overflow: hidden; }
+
+@keyframes workshop-arrival {
+  from { opacity: 0.45; transform: scale(1.025); }
+  to { opacity: 1; transform: scale(1); }
+}

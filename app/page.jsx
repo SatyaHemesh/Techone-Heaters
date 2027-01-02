@@ -8,9 +8,9 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-gray-50 dark:bg-industrial-800 transition-colors duration-300">
       <HeroSection />
-      <ManufacturingCategories /> 
-      <AboutPreview />
       <ProductShowcase />
+      <AboutPreview />
+      <ManufacturingCategories />
       <IndustriesGrid />
     </main>
   );

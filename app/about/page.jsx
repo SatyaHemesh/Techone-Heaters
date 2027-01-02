@@ -1,162 +1,60 @@
-import SectionHeading from '../../components/ui/SectionHeading';
-import { Shield, Zap, Target, MapPin, PenTool, CheckCircle2 } from 'lucide-react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
 
 export const metadata = {
   title: 'About Us',
-  description: 'Learn about our industrial manufacturing facility, engineering standards, and commitment to thermal excellence.',
+  description: 'Meet Techone Heaters, a manufacturer of industrial ovens, muffle furnaces and electric heaters in Jeedimetla, Hyderabad since 2018.',
 };
 
+const ranges = [
+  ['Industrial ovens', 'ovens', 'For drying and curing, start with the largest part, the batch weight and the space needed for airflow.'],
+  ['Muffle furnaces', 'furnaces', 'For laboratory and industrial heat treatment, specify chamber dimensions, holding time and temperature. Selected models reach 1400°C.'],
+  ['Electric heaters', 'heaters', 'For a replacement heater, send the dimensions, voltage and wattage. For a new installation, describe the material being heated.'],
+];
+
 export default function AboutPage() {
-  const pillars = [
-    { icon: <Shield className="w-8 h-8 text-orange-600 dark:text-orange-500" />, title: "Material Selection", desc: "We help match heater materials to the process and operating temperature." },
-    { icon: <Zap className="w-8 h-8 text-cyan-600 dark:text-cyan-400" />, title: "Thermal Efficiency", desc: "Engineered to minimize heat loss, with insulated designs." },
-    { icon: <Target className="w-8 h-8 text-orange-600 dark:text-orange-500" />, title: "Precision Engineering", desc: "Custom designs built to exact tolerances for plastic moulding, packaging, and chemical processing." },
-    { icon: <MapPin className="w-8 h-8 text-cyan-600 dark:text-cyan-400" />, title: "Hyderabad Workshop", desc: "Our workshop is in Jeedimetla, Hyderabad." }
-  ];
-
   return (
-    <main className="min-h-screen bg-gray-50 dark:bg-industrial-800 pt-32 transition-colors duration-300">
-      
-      {/* 1. The Blueprint Leadership Section */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-24">
-        
-        {/* The Outer Engineering Frame */}
-        <div className="relative border border-gray-300 dark:border-white/10 bg-white dark:bg-industrial-900 shadow-2xl overflow-hidden group">
-          
-          {/* Engineering Grid Background */}
-          <div className="absolute inset-0 opacity-20 dark:opacity-10 pointer-events-none bg-[linear-gradient(#9ca3af_1px,transparent_1px),linear-gradient(90deg,#9ca3af_1px,transparent_1px)] dark:bg-[linear-gradient(#4b5563_1px,transparent_1px),linear-gradient(90deg,#4b5563_1px,transparent_1px)]" style={{ backgroundSize: '40px 40px' }}></div>
-          
-          {/* Corner Accents */}
-          <div className="absolute top-0 left-0 w-8 h-8 border-t-2 border-l-2 border-orange-600 z-10"></div>
-          <div className="absolute top-0 right-0 w-8 h-8 border-t-2 border-r-2 border-orange-600 z-10"></div>
-          <div className="absolute bottom-0 left-0 w-8 h-8 border-b-2 border-l-2 border-orange-600 z-10"></div>
-          <div className="absolute bottom-0 right-0 w-8 h-8 border-b-2 border-r-2 border-orange-600 z-10"></div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 relative z-10">
-            
-            {/* Left Block: The Name & Title */}
-            <div className="lg:col-span-4 bg-gray-100 dark:bg-industrial-800/80 p-8 lg:p-16 border-b lg:border-b-0 lg:border-r border-gray-300 dark:border-white/10 flex flex-col justify-center relative backdrop-blur-sm">
-              {/* FIX 1: Removed absolute positioning so it flows naturally above the text */}
-              <div className="text-gray-400 dark:text-gray-600 mb-6">
-                <PenTool className="w-8 h-8" />
-              </div>
-              <p className="font-arimo text-orange-600 dark:text-orange-500 font-bold uppercase tracking-[0.2em] text-sm mb-4">
-                Company Leadership
-              </p>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-gray-900 dark:text-white uppercase tracking-tighter font-montserrat leading-none">
-                Kadali Ram<br/>
-              </h1>
-              <div className="h-1 w-16 bg-gradient-to-r from-cyan-600 to-transparent mt-6 mb-4"></div>
-              <p className="text-cyan-700 dark:text-cyan-400 font-bold uppercase tracking-widest text-xs lg:text-sm">
-                Proprietor of<br/>Techone Heaters
-              </p>
+    <main className="bg-white dark:bg-industrial-900 text-slate-950 dark:text-white pt-28 md:pt-36 pb-20">
+      <div className="max-w-7xl px-5 sm:px-8 mx-auto">
+        <section className="grid lg:grid-cols-2 items-center gap-10 lg:gap-16">
+          <div className="hero-content">
+            <p className="uppercase text-xs tracking-[0.18em] font-bold text-cyan-800 dark:text-cyan-400">About Techone Heaters</p>
+            <h1 className="font-montserrat font-extrabold tracking-tight text-4xl sm:text-5xl xl:text-6xl leading-tight mt-5">Our workshop in <span className="text-orange-700 dark:text-orange-500">Hyderabad</span></h1>
+            <div className="font-arimo text-lg leading-relaxed text-slate-600 dark:text-slate-300 space-y-4 mt-6">
+              <p>Techone Heaters began in Hyderabad in 2018. At our Jeedimetla workshop, we manufacture industrial ovens, muffle furnaces and electric heaters.</p>
+              <p>Our customers use this equipment to cure powder coatings, heat moulding machines and process materials in laboratories. We also supply temperature sensors and control panels.</p>
             </div>
-
-            {/* Right Block: The Manifesto */}
-            <div className="lg:col-span-8 p-8 lg:p-16 flex flex-col justify-center bg-white/90 dark:bg-industrial-900/90 backdrop-blur-sm">
-              
-              <div className="flex items-start gap-4 sm:gap-6 mb-10">
-                {/* FIX 2: Added shrink-0 so the quote mark never squishes the text */}
-                <span className="text-6xl sm:text-8xl text-orange-600/30 dark:text-orange-500/30 font-serif leading-none mt-2 select-none shrink-0">“</span>
-                <p className="font-montserrat text-xl sm:text-2xl font-bold text-gray-900 dark:text-gray-100 italic leading-snug">
-                  We build heating equipment to keep our customers’ factories running.
-                </p>
-              </div>
-
-              {/* FIX 3: Changed sm:grid-cols-2 to md:grid-cols-2 so they stack neatly on mobile */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-gray-600 dark:text-gray-400 text-base leading-relaxed">
-                <div>
-                  <h4 className="flex items-center gap-2 font-bold text-gray-900 dark:text-white uppercase tracking-wider mb-3 text-sm">
-                    <CheckCircle2 className="w-4 h-4 text-orange-500 shrink-0" /> The Vision
-                  </h4>
-                  <p>
-                    Techone Heaters began in Hyderabad in 2018. 
-                  </p>
-                </div>
-                <div>
-                  <h4 className="flex items-center gap-2 font-bold text-gray-900 dark:text-white uppercase tracking-wider mb-3 text-sm">
-                    <CheckCircle2 className="w-4 h-4 text-cyan-500 shrink-0" /> The Execution
-                  </h4>
-                  <p>
-                    Today, the team builds heating equipment for applications ranging from plastic moulding to powder coating.
-                  </p>
-                </div>
-              </div>
-            </div>
-
+            <dl className="grid grid-cols-2 gap-5 border-t border-slate-200 dark:border-white/20 mt-7 pt-6">
+              {[['Proprietor','Kadali Ram'],['Established','2018']].map(([label,value]) => (
+                <div key={label}><dt className="text-sm text-slate-600 dark:text-slate-300">{label}</dt><dd className="font-montserrat font-bold text-lg mt-1">{value}</dd></div>
+              ))}
+            </dl>
           </div>
-        </div>
-      </div>
-
-      {/* 2. Company Legacy Section */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-24 pt-12 border-t border-gray-200 dark:border-white/10 transition-colors duration-300">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          <div>
-            <div className="flex items-center gap-3 mb-4">
-              <div className="h-0.5 w-8 bg-orange-500"></div>
-              <span className="font-arimo text-orange-600 dark:text-orange-500 font-bold uppercase tracking-[0.15em] text-sm md:text-base transition-colors duration-300">Our Legacy</span>
+          <figure>
+            <div className="relative aspect-[4/3] overflow-hidden rounded-xl">
+              <Image src="/images/product-gallery/muffle-furnace-3.jpeg" alt="Industrial oven and control cabinet on the workshop floor" fill loading="eager" fetchPriority="high" className="object-cover"/>
             </div>
-            <h2 className="text-4xl md:text-6xl font-extrabold text-gray-900 dark:text-white uppercase tracking-tight mb-8 leading-tight transition-colors duration-300 font-montserrat">
-              Mastering <br/>
-              <span className="text-transparent bg-clip-text bg-linear-to-r from-orange-600 to-red-600 dark:from-orange-500 dark:to-red-600 transition-colors duration-300">
-                Thermal Energy
-              </span>
-            </h2>
-            <p className="text-gray-600 dark:text-gray-400 text-lg leading-relaxed mb-6 transition-colors duration-300">
-              We manufacture industrial ovens, muffle furnaces and electric heaters in Hyderabad, India.
-            </p>
-            <p className="text-gray-600 dark:text-gray-400 text-lg leading-relaxed transition-colors duration-300">
-              Our range includes mica band heaters for extrusion machines, ovens for drying and curing, and muffle furnaces rated up to 1400°C, depending on the model.
-            </p>
-          </div>
-          
-          <div className="relative h-112 bg-white dark:bg-industrial-900 border border-gray-200 dark:border-white/10 flex items-center justify-center p-8 group shadow-xl dark:shadow-none transition-colors duration-300 overflow-hidden">
-            <div className="absolute inset-0 bg-linear-to-br from-cyan-900/5 to-orange-900/5 dark:from-cyan-900/10 dark:to-orange-900/10 group-hover:scale-105 transition-all duration-700"></div>
-            <div className="absolute inset-0 opacity-10 dark:opacity-10 pointer-events-none bg-[linear-gradient(#9ca3af_1px,transparent_1px),linear-gradient(90deg,#9ca3af_1px,transparent_1px)] dark:bg-[linear-gradient(#ffffff_1px,transparent_1px),linear-gradient(90deg,#ffffff_1px,transparent_1px)]" style={{ backgroundSize: '40px 40px' }}></div>
-          
-            <h3 className="text-6xl font-black text-gray-100 dark:text-white/5 uppercase transform -rotate-45 whitespace-nowrap absolute transition-colors duration-300 font-montserrat">Techone Heaters</h3>
-            <div className="relative z-10 text-center">
-               <div className="w-32 h-32 border-4 border-cyan-500 rounded-full flex items-center justify-center mb-4 mx-auto animate-pulse bg-white/50 dark:bg-transparent backdrop-blur-xs">
-                 <span className="text-cyan-700 dark:text-cyan-500 font-bold uppercase tracking-widest text-xs transition-colors duration-300">Facility<br/>Active</span>
-               </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* 3. Core Pillars */}
-      <div className="bg-white dark:bg-industrial-900 py-16 sm:py-24 border-t border-gray-200 dark:border-white/5 transition-colors duration-300">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeading title="The Techone Advantage" subtitle="Why Industries Trust Us" align="center" />
-          
-          {/* 
-            FIX 1: Changed grid-cols-1 to grid-cols-2 so it forces 2 columns on mobile. 
-            Adjusted gap-8 to gap-3 sm:gap-8 so the cards fit nicely on small screens. 
-          */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-8 mt-12 sm:mt-16">
-            {pillars.map((pillar, idx) => (
-              /* FIX 2: Reduced mobile padding (p-4) but kept desktop padding (sm:p-8) */
-              <div key={idx} className="bg-gray-50 dark:bg-industrial-800 border border-gray-200 dark:border-white/10 p-4 sm:p-8 hover:border-orange-500/50 dark:hover:border-orange-500/50 transition-colors duration-500 shadow-sm dark:shadow-none flex flex-col h-full">
-                
-                {/* FIX 3: Used Tailwind to shrink the icons slightly on mobile */}
-                <div className="mb-3 sm:mb-6 [&>svg]:w-6 [&>svg]:h-6 sm:[&>svg]:w-8 sm:[&>svg]:h-8">
-                  {pillar.icon}
-                </div>
-                
-                {/* FIX 4: Shrunk title to text-sm on mobile to prevent text wrapping awkwardly */}
-                <h4 className="text-sm sm:text-xl font-bold text-gray-900 dark:text-white mb-2 sm:mb-3 uppercase tracking-wide sm:tracking-wider transition-colors duration-300">
-                  {pillar.title}
-                </h4>
-                
-                {/* FIX 5: Shrunk description to text-xs on mobile */}
-                <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed transition-colors duration-300 flex-grow">
-                  {pillar.desc}
-                </p>
-                
-              </div>
+            <figcaption className="mt-4 flex flex-wrap justify-between gap-2 text-sm">
+              <span>Industrial oven installation</span>
+              <Link className="font-semibold text-cyan-800 dark:text-cyan-300 hover:underline" href="/gallery/">View workshop gallery ↗</Link>
+            </figcaption>
+          </figure>
+        </section>
+        <section className="mt-16 lg:mt-24">
+          <h2 className="font-montserrat text-3xl sm:text-4xl font-bold tracking-tight">What we build</h2>
+          <div className="grid md:grid-cols-3 gap-7 mt-8">
+            {ranges.map(([title,id,details]) => (
+              <article key={id} className="border-t-2 border-orange-500 pt-5">
+                <h3 className="font-montserrat font-bold text-xl">
+                  <Link href={`/products/#${id}`} className="flex items-center justify-between gap-3 hover:underline">{title}<ArrowUpRight className="shrink-0" size={20}/></Link>
+                </h3>
+                <p className="mt-3 leading-relaxed text-slate-600 dark:text-slate-300">{details}</p>
+              </article>
             ))}
           </div>
-        </div>
+          <Link href="/contact/" className="inline-block rounded-md bg-orange-700 hover:bg-orange-800 text-white px-6 py-4 font-semibold mt-9">Discuss your requirements</Link>
+        </section>
       </div>
     </main>
   );
