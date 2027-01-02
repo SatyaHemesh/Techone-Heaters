@@ -14,7 +14,7 @@ const originalProducts = [
     category: "Furnaces",
     image: "/images/products/muffle-furnace.png",
     description: "Insulated furnaces for laboratory and industrial applications. Confirm operating limits and installation requirements for the selected model.",
-    features: ["Up to 1400 degrees", "Advanced thermoinsulation", "Insulated enclosure"],
+    features: ["Up to 1400°C", "Advanced thermoinsulation", "Insulated enclosure"],
   },
   {
     id: "ceramic-band-heater",

@@ -13,24 +13,25 @@ export default function ContactPage() {
     <main className="min-h-screen bg-gray-50 dark:bg-industrial-900 pt-32 pb-24 transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading 
-          title="Global Support & Sales" 
-          subtitle="Get in Touch" 
+          as="h1"
+          title="Contact Our Sales Team" 
+          subtitle="Product Enquiries" 
           align="center" 
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 mt-16">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 mt-12">
           {/* Left Column: Contact Info */}
           <div>
-            <h2 className="text-3xl font-extrabold text-gray-900 dark:text-white uppercase tracking-tight mb-8 transition-colors duration-300 font-montserrat">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white uppercase tracking-tight mb-8 transition-colors duration-300 font-montserrat">
               Engineering Support <br/>
               <span className="text-cyan-600 dark:text-cyan-400">&</span> Custom Solutions
             </h2>
             <p className="text-gray-600 dark:text-gray-400 text-lg leading-relaxed mb-12 transition-colors duration-300">
-              Whether you need standard catalog replacements or custom-engineered thermal systems for highly reactive environments, our technical sales team is ready to assist you.
+              Tell us what you need to heat, the operating temperature and the space available. For a replacement heater, include the dimensions, voltage and wattage if known.
             </p>
 
             <div className="space-y-8">
-              <div className="flex items-start gap-4">
+              <div className="flex items-start gap-4 [overflow-wrap:anywhere]">
                 <div className="w-12 h-12 bg-gray-200 dark:bg-white/5 border border-gray-300 dark:border-white/10 flex items-center justify-center shrink-0 transition-colors duration-300 rounded-sm">
                   <MapPin className="w-6 h-6 text-orange-600 dark:text-orange-500" />
                 </div>
@@ -42,7 +43,7 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              <div className="flex items-start gap-4">
+              <div className="flex items-start gap-4 [overflow-wrap:anywhere]">
                 <div className="w-12 h-12 bg-gray-200 dark:bg-white/5 border border-gray-300 dark:border-white/10 flex items-center justify-center shrink-0 transition-colors duration-300 rounded-sm">
                   <Phone className="w-6 h-6 text-cyan-600 dark:text-cyan-500" />
                 </div>
@@ -64,7 +65,7 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              <div className="flex items-start gap-4">
+              <div className="flex items-start gap-4 [overflow-wrap:anywhere]">
                 <div className="w-12 h-12 bg-gray-200 dark:bg-white/5 border border-gray-300 dark:border-white/10 flex items-center justify-center shrink-0 transition-colors duration-300 rounded-sm">
                   <Mail className="w-6 h-6 text-orange-600 dark:text-orange-500" />
                 </div>

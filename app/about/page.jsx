@@ -1,5 +1,5 @@
 import SectionHeading from '../../components/ui/SectionHeading';
-import { Shield, Zap, Target, Globe, PenTool, CheckCircle2 } from 'lucide-react';
+import { Shield, Zap, Target, MapPin, PenTool, CheckCircle2 } from 'lucide-react';
 
 export const metadata = {
   title: 'About Us',
@@ -8,10 +8,10 @@ export const metadata = {
 
 export default function AboutPage() {
   const pillars = [
-    { icon: <Shield className="w-8 h-8 text-orange-600 dark:text-orange-500" />, title: "Rugged Durability", desc: "Our heaters are designed for shock, vibration, and highly corrosive environments like acid and salt." },
+    { icon: <Shield className="w-8 h-8 text-orange-600 dark:text-orange-500" />, title: "Material Selection", desc: "We help match heater materials to the process and operating temperature." },
     { icon: <Zap className="w-8 h-8 text-cyan-600 dark:text-cyan-400" />, title: "Thermal Efficiency", desc: "Engineered to minimize heat loss, with insulated designs." },
     { icon: <Target className="w-8 h-8 text-orange-600 dark:text-orange-500" />, title: "Precision Engineering", desc: "Custom designs built to exact tolerances for plastic moulding, packaging, and chemical processing." },
-    { icon: <Globe className="w-8 h-8 text-cyan-600 dark:text-cyan-400" />, title: "Export Quality", desc: "Trusted by factories globally, adhering to strict international manufacturing and safety standards." }
+    { icon: <MapPin className="w-8 h-8 text-cyan-600 dark:text-cyan-400" />, title: "Hyderabad Workshop", desc: "Our workshop is in Jeedimetla, Hyderabad." }
   ];
 
   return (
@@ -70,7 +70,7 @@ export default function AboutPage() {
                     <CheckCircle2 className="w-4 h-4 text-orange-500 shrink-0" /> The Vision
                   </h4>
                   <p>
-                    Kadali Ram established TECHONE HEATERS with a singular vision: to engineer thermal processing solutions that outlast and outperform standard industry benchmarks. 
+                    Techone Heaters began in Hyderabad in 2018. 
                   </p>
                 </div>
                 <div>
@@ -78,7 +78,7 @@ export default function AboutPage() {
                     <CheckCircle2 className="w-4 h-4 text-cyan-500 shrink-0" /> The Execution
                   </h4>
                   <p>
-                    What started as a specialized heating element workshop in Hyderabad has evolved into a globally trusted manufacturing partner for heavy machinery sectors.
+                    Today, the team builds heating equipment for applications ranging from plastic moulding to powder coating.
                   </p>
                 </div>
               </div>
@@ -103,10 +103,10 @@ export default function AboutPage() {
               </span>
             </h2>
             <p className="text-gray-600 dark:text-gray-400 text-lg leading-relaxed mb-6 transition-colors duration-300">
-              Based in Hyderabad, India, TECHONE HEATERS has established itself as a premier manufacturer, exporter, and supplier of advanced industrial heating systems.
+              We manufacture industrial ovens, muffle furnaces and electric heaters in Hyderabad, India.
             </p>
             <p className="text-gray-600 dark:text-gray-400 text-lg leading-relaxed transition-colors duration-300">
-              We specialize in providing high-performance electrical heaters, ovens, furnaces, and sensors that drive efficiency in heavy industries worldwide. From standard mica band heaters to custom-built muffle furnaces reaching 1400°C, our equipment is built to last.
+              Our range includes mica band heaters for extrusion machines, ovens for drying and curing, and muffle furnaces rated up to 1400°C, depending on the model.
             </p>
           </div>
           
